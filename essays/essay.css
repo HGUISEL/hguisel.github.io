@@ -2,6 +2,10 @@
     box-sizing: border-box;
 }
 
+html {
+    scroll-padding-top: 56px; /* keep anchor targets clear of the fixed navbar */
+}
+
 body {
     font-family: Sans-serif;
     color: #444444;
