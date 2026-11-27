@@ -34,6 +34,7 @@
             width: 100%;
             height: 40px;
             text-align: center;
+            z-index: 100;
         }
 
         .navbar a {
@@ -104,6 +105,128 @@
             .main,
             .right {
                 width: 100%;
+            }
+        }
+
+        /* Photo gallery: tiny thumbnails in a grid, selected photo shown in the viewer below */
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(64px, 1fr));
+            gap: 4px;
+            margin: 0 4px 12px;
+        }
+
+        .gallery figure {
+            margin: 0;
+            aspect-ratio: 4 / 3;
+            overflow: hidden;
+            border-radius: 3px;
+            cursor: pointer;
+            opacity: 0.6;
+            outline: 2px solid transparent;
+            outline-offset: -2px;
+            transition: opacity 0.15s ease;
+        }
+
+        .gallery figure:hover,
+        .gallery figure:focus-visible {
+            opacity: 1;
+        }
+
+        .gallery figure.selected {
+            opacity: 1;
+            outline-color: #333;
+        }
+
+        .gallery img {
+            display: block;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .gallery figcaption {
+            display: none;
+        }
+
+        .viewer {
+            margin: 0 4px 30px;
+            background-color: #222;
+            border-radius: 4px;
+            overflow: hidden;
+        }
+
+        .viewer-stage {
+            position: relative;
+            height: 520px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .viewer-stage img {
+            max-width: 100%;
+            max-height: 100%;
+            object-fit: contain;
+        }
+
+        .viewer-nav {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 44px;
+            height: 44px;
+            border: none;
+            border-radius: 50%;
+            background: rgba(0, 0, 0, 0.5);
+            color: #fff;
+            font-size: 22px;
+            line-height: 44px;
+            cursor: pointer;
+        }
+
+        .viewer-nav:hover {
+            background: rgba(0, 0, 0, 0.8);
+        }
+
+        .viewer-nav.prev {
+            left: 10px;
+        }
+
+        .viewer-nav.next {
+            right: 10px;
+        }
+
+        .viewer-caption {
+            display: flex;
+            justify-content: space-between;
+            gap: 12px;
+            padding: 10px 14px;
+            color: #eee;
+            font-size: 15px;
+            line-height: 1.4;
+        }
+
+        .viewer-caption a {
+            color: #9cf;
+        }
+
+        .viewer-count {
+            flex-shrink: 0;
+            color: #999;
+        }
+
+        @media only screen and (max-width:600px) {
+            .gallery {
+                grid-template-columns: repeat(auto-fill, minmax(48px, 1fr));
+            }
+
+            .viewer-stage {
+                height: 280px;
+            }
+
+            .viewer-caption {
+                font-size: 14px;
             }
         }
     </style>
@@ -542,61 +665,103 @@ AI/ML Projects</span>
 
 
             <h2 id="photos">Photos</h2>
-            <div style='text-align:center'>
-                <p>2019 Cherry Blossom<br />
-                    <img class=photo src=img/20190329_cb_01.jpg width=500px><br />
-                    <img class=photo src=img/20190328_cb_02.jpg width=500px><br />
-                    <img class=photo src=img/20190328_cb_01.jpg width=500px><br />
-                </p>
-                <p>Sometimes we do this...<br />
-                    Juhye is replacing her MacBook Pro batteries
-                    <br />
-                    <img class=photo src=img/20190212_jh.jpg width=500px><br />
-                </p>
-                <p>KCSE2019 (Jan. 28 - 30, 2019, Pyeongchang)<br />
-                    <img class=photo src=img/20190129_banquet.jpg width=500px><br />
-                    <p>Yunho Choi<br />
-                        <img class=photo src=img/20190130_YH.jpg width=500px><br /></p>
-                    <p>Sujin Yang<br />
-                        <img class=photo src=img/20190130_SJ.jpg width=500px><br /></p>
-                    <p>Juhye Lee<br />
-                        <img class=photo src=img/20190129_JH.jpeg width=500px><br /></p>
-                    <p>JC<br />
-                        <img class=photo src=img/20190128_JC.JPG width=500px><br /></p>
-
-                    <p>ISELers are good at Bingo and Quiz~<br />
-                        <img class=photo src=img/20190129_SJ.JPG width=500px><br />
-                        <img class=photo src=img/20190129_YH.JPG width=500px><br />
-                    </p>
-                </p>
-                <p>
-                    The first ARISEL (<a href=https://arise.handong.edu target=_blank>ARISE</a> + ISEL) workshop!<br />
-                    Speakers: Dr. <a href=https://www.darkrsw.net/ target=_blank>Dongsun Kim</a> and Mr. <a
-                        href=https://donggyun.com/ target=_blank>Donggyun Han</a><br />
-                    (Jan. 16 - 17, 2019, Co-workshop held by Prof. Shin Hong and JC's labs)<br />
-                    <img class=photo src=img/20190116-03.jpg width=500px><br />
-                    <img class=photo src=img/20190116-02.jpg width=500px><br />
-                    <img class=photo src=img/20190116.jpg width=500px><br />
-                    <img class=photo src=img/20190117.jpg width=500px><br />
-                </p>
-                <p>
-                    The second ISEL day! (Dec. 28, 2018)<br />
-                    <img class=photo src=img/2018-12-28.jpg width=500px><br />
-                    <img class=photo src=img/20181228-02.jpg width=500px><br />
-                </p>
-                <p>
-                    The first group meeting in the renovated lab (Nov. 11, 2018)<br />
-                    <img class=photo src=img/20181112.jpg width=500px><br />
-                </p>
-                <p>
-                    The first ISEL day! (Aug. 2, 2018)<br />
-                    <img class=photo src=img/2018-08-02.jpeg width=500px>
-                </p>
-                <p>
-                    The first group meeting in '18 summer (Jun. 18, 2018)<br />
-                    <img class=photo src=img/20180618.jpg width=500px><br />
-                </p>
+            <div class="gallery">
+                <figure tabindex="0" role="button"><img src=img/20190329_cb_01.jpg alt="2019 Cherry Blossom" loading="lazy">
+                    <figcaption>2019 Cherry Blossom</figcaption></figure>
+                <figure tabindex="0" role="button"><img src=img/20190328_cb_02.jpg alt="2019 Cherry Blossom" loading="lazy">
+                    <figcaption>2019 Cherry Blossom</figcaption></figure>
+                <figure tabindex="0" role="button"><img src=img/20190328_cb_01.jpg alt="2019 Cherry Blossom" loading="lazy">
+                    <figcaption>2019 Cherry Blossom</figcaption></figure>
+                <figure tabindex="0" role="button"><img src=img/20190212_jh.jpg alt="Juhye replacing MacBook Pro batteries" loading="lazy">
+                    <figcaption>Sometimes we do this... Juhye is replacing her MacBook Pro batteries</figcaption></figure>
+                <figure tabindex="0" role="button"><img src=img/20190129_banquet.jpg alt="KCSE2019 banquet" loading="lazy">
+                    <figcaption>KCSE2019 (Jan. 28 - 30, 2019, Pyeongchang)</figcaption></figure>
+                <figure tabindex="0" role="button"><img src=img/20190130_YH.jpg alt="Yunho Choi at KCSE2019" loading="lazy">
+                    <figcaption>KCSE2019: Yunho Choi</figcaption></figure>
+                <figure tabindex="0" role="button"><img src=img/20190130_SJ.jpg alt="Sujin Yang at KCSE2019" loading="lazy">
+                    <figcaption>KCSE2019: Sujin Yang</figcaption></figure>
+                <figure tabindex="0" role="button"><img src=img/20190129_JH.jpeg alt="Juhye Lee at KCSE2019" loading="lazy">
+                    <figcaption>KCSE2019: Juhye Lee</figcaption></figure>
+                <figure tabindex="0" role="button"><img src=img/20190128_JC.JPG alt="JC at KCSE2019" loading="lazy">
+                    <figcaption>KCSE2019: JC</figcaption></figure>
+                <figure tabindex="0" role="button"><img src=img/20190129_SJ.JPG alt="Bingo and quiz at KCSE2019" loading="lazy">
+                    <figcaption>KCSE2019: ISELers are good at Bingo and Quiz~</figcaption></figure>
+                <figure tabindex="0" role="button"><img src=img/20190129_YH.JPG alt="Bingo and quiz at KCSE2019" loading="lazy">
+                    <figcaption>KCSE2019: ISELers are good at Bingo and Quiz~</figcaption></figure>
+                <figure tabindex="0" role="button"><img src=img/20190116-03.jpg alt="The first ARISEL workshop" loading="lazy">
+                    <figcaption>The first ARISEL (<a href=https://arise.handong.edu target=_blank>ARISE</a> + ISEL) workshop!
+                        Speakers: Dr. <a href=https://www.darkrsw.net/ target=_blank>Dongsun Kim</a> and Mr.
+                        <a href=https://donggyun.com/ target=_blank>Donggyun Han</a>
+                        (Jan. 16 - 17, 2019, Co-workshop held by Prof. Shin Hong and JC's labs)</figcaption></figure>
+                <figure tabindex="0" role="button"><img src=img/20190116-02.jpg alt="The first ARISEL workshop" loading="lazy">
+                    <figcaption>The first ARISEL workshop (Jan. 16 - 17, 2019)</figcaption></figure>
+                <figure tabindex="0" role="button"><img src=img/20190116.jpg alt="The first ARISEL workshop" loading="lazy">
+                    <figcaption>The first ARISEL workshop (Jan. 16 - 17, 2019)</figcaption></figure>
+                <figure tabindex="0" role="button"><img src=img/20190117.jpg alt="The first ARISEL workshop" loading="lazy">
+                    <figcaption>The first ARISEL workshop (Jan. 16 - 17, 2019)</figcaption></figure>
+                <figure tabindex="0" role="button"><img src=img/2018-12-28.jpg alt="The second ISEL day" loading="lazy">
+                    <figcaption>The second ISEL day! (Dec. 28, 2018)</figcaption></figure>
+                <figure tabindex="0" role="button"><img src=img/20181228-02.jpg alt="The second ISEL day" loading="lazy">
+                    <figcaption>The second ISEL day! (Dec. 28, 2018)</figcaption></figure>
+                <figure tabindex="0" role="button"><img src=img/20181112.jpg alt="The first group meeting in the renovated lab" loading="lazy">
+                    <figcaption>The first group meeting in the renovated lab (Nov. 11, 2018)</figcaption></figure>
+                <figure tabindex="0" role="button"><img src=img/2018-08-02.jpeg alt="The first ISEL day" loading="lazy">
+                    <figcaption>The first ISEL day! (Aug. 2, 2018)</figcaption></figure>
+                <figure tabindex="0" role="button"><img src=img/20180618.jpg alt="The first group meeting in summer 2018" loading="lazy">
+                    <figcaption>The first group meeting in '18 summer (Jun. 18, 2018)</figcaption></figure>
             </div>
+            <div class="viewer" id="viewer" hidden>
+                <div class="viewer-stage">
+                    <img id="viewer-img" alt="">
+                    <button type="button" class="viewer-nav prev" aria-label="Previous photo">&#8249;</button>
+                    <button type="button" class="viewer-nav next" aria-label="Next photo">&#8250;</button>
+                </div>
+                <div class="viewer-caption">
+                    <span id="viewer-text"></span>
+                    <span class="viewer-count" id="viewer-count"></span>
+                </div>
+            </div>
+            <script>
+                (function () {
+                    var thumbs = Array.prototype.slice.call(document.querySelectorAll('.gallery figure'));
+                    var viewer = document.getElementById('viewer');
+                    var img = document.getElementById('viewer-img');
+                    var text = document.getElementById('viewer-text');
+                    var count = document.getElementById('viewer-count');
+                    var current = 0;
+                    if (!thumbs.length) return;
+
+                    function show(i) {
+                        current = (i + thumbs.length) % thumbs.length;
+                        var t = thumbs[current];
+                        var src = t.querySelector('img');
+                        img.src = src.getAttribute('src');
+                        img.alt = src.alt;
+                        text.innerHTML = t.querySelector('figcaption').innerHTML;
+                        count.textContent = (current + 1) + ' / ' + thumbs.length;
+                        thumbs.forEach(function (x) { x.classList.remove('selected'); });
+                        t.classList.add('selected');
+                    }
+
+                    thumbs.forEach(function (t, i) {
+                        t.addEventListener('click', function () { show(i); });
+                        t.addEventListener('keydown', function (e) {
+                            if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); show(i); }
+                        });
+                    });
+                    viewer.querySelector('.prev').addEventListener('click', function () { show(current - 1); });
+                    viewer.querySelector('.next').addEventListener('click', function () { show(current + 1); });
+                    document.addEventListener('keydown', function (e) {
+                        var r = viewer.getBoundingClientRect();
+                        if (r.bottom < 0 || r.top > window.innerHeight) return; // only when the viewer is on screen
+                        if (e.key === 'ArrowLeft') show(current - 1);
+                        if (e.key === 'ArrowRight') show(current + 1);
+                    });
+
+                    viewer.hidden = false;
+                    show(0);
+                })();
+            </script>
             <section style="text-align: right"><a href="#">Top</a></section>
             <p style="text-align:center">Address: NTH409, Handong Global University 558 Handong-ro Buk-gu, Pohang
                 Gyeongbuk
