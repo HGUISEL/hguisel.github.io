@@ -3,6 +3,19 @@
 
 <head>
     <title>ISEL: Intelligent Software Engineering Lab</title>
+    <script>
+    /* Language: ?lang=ko|en, then the saved choice, then the browser's first language. */
+    (function () {
+        var l = (location.search.match(/[?&]lang=(ko|en)\b/) || [])[1];
+        if (!l) { try { l = localStorage.getItem('lang'); } catch (e) {} }
+        if (l !== 'ko' && l !== 'en') {
+            var n = (navigator.languages && navigator.languages[0]) || navigator.language || '';
+            l = /^ko\b/i.test(n) ? 'ko' : 'en';
+        }
+        document.documentElement.className += ' lang-' + l;
+        document.documentElement.lang = l;
+    })();
+    </script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
     <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
@@ -24,6 +37,13 @@
     <style>
         * {
             box-sizing: border-box;
+        }
+
+        /* Language: the <head> script puts lang-ko or lang-en on <html>.
+           Without JavaScript, English shows. */
+        html:not(.lang-ko) .ko-only,
+        html.lang-ko .en-only {
+            display: none !important;
         }
 
         .navbar {
@@ -238,9 +258,10 @@
         <a href="#top" style="background-color: #999;color:black"><img src="img/ISEL-t.png" height=70%
                 style="vertical-align: middle">
             ISEL</a>
-        <a href="#members">Members</a>
-        <a href="#publications">Publications</a>
-        <a href="#photos">Photos</a>
+        <a href="#members"><span class="en-only">Members</span><span class="ko-only">구성원</span></a>
+        <a href="#publications"><span class="en-only">Publications</span><span class="ko-only">논문</span></a>
+        <a href="#photos"><span class="en-only">Photos</span><span class="ko-only">사진</span></a>
+        <a id="lang-toggle" href="javascript:;" title="Language"><span class="en-only">한국어</span><span class="ko-only">English</span></a>
     </div>
 
     <div style="overflow:auto">
@@ -254,67 +275,94 @@
         <div class="main">
             <div style="text-align: center">
                 <img class=photo src=img/ISEL-t.png width=210>
-                <h3>Intelligent Software Engineering Lab</h3>
-                <h4>Computer Science and Electrical Engineering<br />
+                <h3><span class="en-only">Intelligent Software Engineering Lab</span><span class="ko-only">지능형 소프트웨어공학 연구실</span></h3>
+                <h4 class="en-only">School of Artificial Intelligence, Computer and Electrical Engineering<br />
                     Handong Global University, Korea</h4>
+                <h4 class="ko-only">한동대학교 AI컴퓨터전자공학부</h4>
             </div>
             <div style="margin-left:4px;margin-right:4px">
-                <h2>Intro</h2>
-                <p>We, ISELers, study challenging issues in Software Engineering, particularly problems related to
+                <h2><span class="en-only">Intro</span><span class="ko-only">소개</span></h2>
+                <p class="ko-only">ISEL은 소프트웨어공학의 도전적인 문제, 특히 <strong>사이버 보안</strong>과 <strong>자연어 프로그래밍</strong>에
+                    관련된 문제를 연구합니다. 우리의 연구는 소프트웨어 개발자를 직접 돕고, 나아가 다양한 소프트웨어를 사용하는
+                    전 세계 사람들을 돕는다고 믿습니다. 이것이 우리가 이웃을 섬기는 방법이며, 우리가 연구하고 배우는 이유입니다.
+                </p>
+                <p class="ko-only">문제를 해결하는 주된 방법은 <strong>인공지능(AI)</strong>과 <strong>소프트웨어 저장소 마이닝(MSR)</strong>입니다.
+                    AI와 MSR 기반의 다양한 기법으로 현재 <strong>결함·보안취약점 예측 및 검출</strong>과
+                    <strong>자동 프로그램 수정</strong>에 집중하고 있습니다. 또한 소프트웨어 저장소에서 수집한 데이터를 분석해
+                    새로운 소프트웨어공학 도구를 설계하고 구현하는 데 힘쓰고 있습니다.
+                </p>
+                <p class="ko-only">
+                    ISEL에 함께할 새 구성원을 언제나 환영합니다(특히 2학년 학생 환영)!
+                </p>
+                <p class="en-only">We, ISELers, study challenging issues in Software Engineering, particularly problems related to
                     <strong>cyber security</strong> and <strong>Natural Language Programming</strong>.
                     We believe what we are doing explicitly helps software developers and inherently helps people
                     all over the world who use various software products. This is a way we serve our neighbours
                     and why we study and learn.
                 </p>
-                <p>Our major approaches to solve the problems are <strong>Artificial Intelligence (AI)</strong> and
+                <p class="en-only">Our major approaches to solve the problems are <strong>Artificial Intelligence (AI)</strong> and
                     <strong>Mining Software Repositories (MSR)</strong>. By using various techniques based on AI and MSR,
                     we are currently focusing on topics about <strong>defect/vulnerability prediction/detection</strong> and
                     <strong>automated program repair</strong>. In addition, we are doing our best to design and
                     implement new software engineering tools by analyzing data mined from software repositories.
                 </p>
-                <p>
+                <p class="en-only">
                     We always welcome new members who want to join ISEL (second-year students especially welcome)!
                 </p>
-                <section id="essays" style="text-align: right"><a href="#">Top</a></section>
+                <section id="essays" style="text-align: right"><a href="#"><span class="en-only">Top</span><span class="ko-only">맨 위로</span></a></section>
 
-                <h2>Essays</h2>
-                <p>Jaechang Nam, <span class=pTitle>The Age of the Natural Language Compiler: As We Built C with C, We Now Build AI with AI
-                    (자연어 컴파일러의 시대: C로 C를 만들던 것처럼, AI로 AI를 만든다)</span>, Nov 27, 2026
+                <h2><span class="en-only">Essays</span><span class="ko-only">에세이</span></h2>
+                <p class="en-only">Jaechang Nam, <span class=pTitle>The Age of the Natural Language Compiler: As We Built C with C, We Now Build AI with AI</span>, Nov 27, 2026
+                    [<a href=https://lifove.github.io/essays/natural-language-compiler-en.html target=_blank>English</a>]
+                    [<a href=https://lifove.github.io/essays/natural-language-compiler.html target=_blank>한국어</a>]</p>
+                <p class="ko-only">남재창, <span class=pTitle>자연어 컴파일러의 시대: C로 C를 만들던 것처럼, AI로 AI를 만든다</span>, 2026년 11월 27일
                     [<a href=https://lifove.github.io/essays/natural-language-compiler.html target=_blank>한국어</a>]
                     [<a href=https://lifove.github.io/essays/natural-language-compiler-en.html target=_blank>English</a>]</p>
-                <section id="projects" style="text-align: right"><a href="#">Top</a> </section>
+                <section id="projects" style="text-align: right"><a href="#"><span class="en-only">Top</span><span class="ko-only">맨 위로</span></a> </section>
                 <!-- <p>ISEL pronounced as [aɪzl]</p>-->
 
-                <h2>Projects</h2>
-                <p>(See our on-going projects from GitHub, <a href=https://github.com/ISEL-HGU target=_blank>https://github.com/ISEL-HGU</a> or partially in <a href=https://github.com/orgs/HandongSF/repositories target=_blank>https://github.com/orgs/HandongSF/repositories</a>)<p>
-        <h4>Automated Program Repair based on Mining Software Repositories</h4>
+                <h2><span class="en-only">Projects</span><span class="ko-only">프로젝트</span></h2>
+                <p class="en-only">(See our on-going projects from GitHub, <a href=https://github.com/ISEL-HGU target=_blank>https://github.com/ISEL-HGU</a> or partially in <a href=https://github.com/orgs/HandongSF/repositories target=_blank>https://github.com/orgs/HandongSF/repositories</a>)</p>
+                <p class="ko-only">(진행 중인 프로젝트는 GitHub <a href=https://github.com/ISEL-HGU target=_blank>https://github.com/ISEL-HGU</a>에서, 일부는 <a href=https://github.com/orgs/HandongSF/repositories target=_blank>https://github.com/orgs/HandongSF/repositories</a>에서 볼 수 있습니다.)</p>
+        <h4><span class="en-only">Automated Program Repair based on Mining Software Repositories</span><span class="ko-only">소프트웨어 저장소 마이닝 기반 자동 프로그램 수정</span></h4>
         <ul>
-            <li>Automated Detection and Repair of Bytecode Defects and Security Vulnerabilities (2024.09–2027.08, Mid-Career Researcher Program, National Research Foundation of Korea)<br>
-                바이트코드 결함 및 보안취약점 자동 검출, 수정 기법 연구 (중견연구, 한국연구재단)</li>
-            <li>Automated Program Repair based on Software Defect Prediction (2021.06–2024.02, Basic Research Program, National Research Foundation of Korea)<br>
-                소프트웨어 결함 예측 기반 자동 프로그램 수정 기법 (기본연구, 한국연구재단)</li>
+            <li><span class="en-only">Automated Detection and Repair of Bytecode Defects and Security Vulnerabilities (2024.09–2027.08, Mid-Career Researcher Program, National Research Foundation of Korea)</span>
+                <span class="ko-only">바이트코드 결함 및 보안취약점 자동 검출, 수정 기법 연구 (2024.09–2027.08, 중견연구, 한국연구재단)</span></li>
+            <li><span class="en-only">Automated Program Repair based on Software Defect Prediction (2021.06–2024.02, Basic Research Program, National Research Foundation of Korea)</span>
+                <span class="ko-only">소프트웨어 결함 예측 기반 자동 프로그램 수정 기법 (2021.06–2024.02, 기본연구, 한국연구재단)</span></li>
         </ul>
 
-        <h4>Security vulnerability, malware detection</h4>
+        <h4><span class="en-only">Security vulnerability, malware detection</span><span class="ko-only">보안취약점 및 멀웨어 탐지</span></h4>
         <ul>
-            <li>AI-based Detection of Fileless Malware (2026.09–2027.06, Industry-Academia Collaboration, <a href="https://umvwebsecurity.com/" target="_blank">UMV</a>)<br>
-                Fileless Malware AI 탐지 기법 연구 (산학과제)</li>
-            <li>AI-based Malware Detection (2026.03–2026.12, Industry-Academia Collaboration, <a href="https://umvwebsecurity.com/" target="_blank">UMV</a>)<br>
-                AI 기반 멀웨어 탐지 기법 연구 (산학과제)</li>
-            <li>Deep Learning-based Web Shell Detection (2025.11–2026.02, Industry-Academia Collaboration, <a href="https://umvwebsecurity.com/" target="_blank">UMV</a>)<br>
-                딥러닝 기반 웹쉘 탐지 기법 연구 (산학과제)</li>
+            <li><span class="en-only">AI-based Detection of Fileless Malware (2026.09–2027.06, Industry-Academia Collaboration, <a href="https://umvwebsecurity.com/" target="_blank">UMV</a>)</span>
+                <span class="ko-only">Fileless Malware AI 탐지 기법 연구 (2026.09–2027.06, 산학과제, <a href="https://umvwebsecurity.com/" target="_blank">UMV</a>)</span></li>
+            <li><span class="en-only">AI-based Malware Detection (2026.03–2026.12, Industry-Academia Collaboration, <a href="https://umvwebsecurity.com/" target="_blank">UMV</a>)</span>
+                <span class="ko-only">AI 기반 멀웨어 탐지 기법 연구 (2026.03–2026.12, 산학과제, <a href="https://umvwebsecurity.com/" target="_blank">UMV</a>)</span></li>
+            <li><span class="en-only">Deep Learning-based Web Shell Detection (2025.11–2026.02, Industry-Academia Collaboration, <a href="https://umvwebsecurity.com/" target="_blank">UMV</a>)</span>
+                <span class="ko-only">딥러닝 기반 웹쉘 탐지 기법 연구 (2025.11–2026.02, 산학과제, <a href="https://umvwebsecurity.com/" target="_blank">UMV</a>)</span></li>
         </ul>
 
-        <h4>Practical Defect Prediction (Just-in-time Defect Prediction)</h4>
+        <h4><span class="en-only">Practical Defect Prediction (Just-in-time Defect Prediction)</span><span class="ko-only">실용적 결함 예측 (실시간 결함 예측)</span></h4>
         <ul>
-            <li>Intelligent Prediction Techniques for Real-Time Software Defect Prediction (2018.03–2021.02, Young Researcher Program, National Research Foundation of Korea)<br>
-                실시간 소프트웨어 결함 예측을 위한 지능형 예측 기술 (신진연구, 한국연구재단)</li>
+            <li><span class="en-only">Intelligent Prediction Techniques for Real-Time Software Defect Prediction (2018.03–2021.02, Young Researcher Program, National Research Foundation of Korea)</span>
+                <span class="ko-only">실시간 소프트웨어 결함 예측을 위한 지능형 예측 기술 (2018.03–2021.02, 신진연구, 한국연구재단)</span></li>
         </ul>
 
-        <h4>Improving Bug Detection by Mining Software Repositories</h4>
-		<h4>Project CONAL: COmmunicating with COmputers through NAtural Languages (CONAL).</h4>
-		    
-		<ul>
+        <h4><span class="en-only">Improving Bug Detection by Mining Software Repositories</span><span class="ko-only">소프트웨어 저장소 마이닝을 통한 버그 검출 개선</span></h4>
+		<h4><span class="en-only">Project CONAL: COmmunicating with COmputers through NAtural Languages (CONAL).</span><span class="ko-only">프로젝트 CONAL: 자연어로 컴퓨터와 소통하기 (COmmunicating with COmputers through NAtural Languages)</span></h4>
+
+		<ul class="ko-only">
+			<li>ISEL의 궁극적인 목표와 연구 방향은 지능형 시스템으로 소프트웨어공학의 경계를 새로 정의하는 혁신 기술을 개척하는 것입니다. 현재 진행 중인 프로젝트들은 이 비전에 맞춰, 장기 목표를 향한 기초 기술을 개발하는 데 집중하고 있습니다.</li>
+			<li>자비스는 현실이 될 수 있을까요? 코딩은 컴퓨터와 소통하는 매우 원시적이고 노동 집약적인 방법입니다. 소프트웨어를 개발하는 패러다임은 바뀌어야 합니다.
+				어떻게? AI와 딥러닝이 지금 그 가능성을 보여 주고 있고, 범용 인공지능(AGI)을 향한 기술이 이 방향에서 중요한 역할을 할 것입니다.
+				소프트웨어공학과 AI의 교차점은 점점 넓어지고, 먼 미래에는 하나의 학문으로 합쳐질지도 모릅니다.
+			</li>
+			<li>정말 흥미로운 논의입니다: <a href=https://www.oreilly.com/radar/can-language-models-replace-compilers/ target=_blank>언어 모델이 컴파일러를 대체할 수 있을까?</a>
+				이 질문에 답하기는 분명 어렵습니다. 하지만 이는 높은 수준의 의도가 곧바로 실행 가능한 코드로 번역되는, 소프트웨어공학의 자연스럽고 설득력 있는 진화 방향입니다.
+				전통적인 의미에서 컴파일러를 대체하기까지는 아직 멀었지만 방향은 분명합니다. 프로그래밍의 미래는 명세와 구현의 경계를 허무는 지능형, 언어 기반 시스템에 점점 더 의존하게 될 것입니다.
+			</li>
+		</ul>
+		<ul class="en-only">
 			<li>The ultimate goal and research direction of ISEL is to pioneer innovative technologies that redefine the boundaries of software engineering through intelligent systems. Our current ongoing projects are strategically aligned with this vision, focusing on the development of technologies that serve as foundational steps toward achieving this long-term objective.</li>
 			<li>Jarvis can be real? Coding is a very primitive way of communicating with computers and very labor-intensive. A paradigm developing software must be changed.
                     		 How? AI/Deep learning shows its potential now
@@ -329,12 +377,12 @@
 		</ul>    
                 <!--<h3>Former Projects</h3>
                 <p>Search Engine for Novice IoT Developers</p>-->
-                <section id="members" style="text-align: right"><a href="#">Top</a></section>
+                <section id="members" style="text-align: right"><a href="#"><span class="en-only">Top</span><span class="ko-only">맨 위로</span></a></section>
 
-                <h2>Members</h2>
+                <h2><span class="en-only">Members</span><span class="ko-only">구성원</span></h2>
                 <p> NAM, JC (98, Mar. '18 -) <a href=https://lifove.github.io target=_blank>https://lifove.github.io</a>
                     <a href=http://lifove.tistory.com/4?category=602850 target=_blank>https://lifove.tistory.com</a>
-                    (Korean blog for graduate students)<br />
+                    <span class="en-only">(Korean blog for graduate students)</span><span class="ko-only">(대학원 진학을 위한 한국어 블로그)</span><br />
                     KWON, Minha (MSc, G26F, 20, July 25 -) <br />
                     LEE, Jikwang (23, Oct '24 -)  <br />
                     CHUNG, Yongbean (21, June '25 -)  <br />
@@ -349,15 +397,16 @@
                     
                 </p>
 
-                <h3>Incubating Members</h3>
+                <h3><span class="en-only">Incubating Members</span><span class="ko-only">인큐베이팅 멤버</span></h3>
                 <p>
                     KANG, Byoungchan (21, Oct. '26 -)  <br />
                     KIM, Wongyum (22, Oct. '26 -)  <br />
                     KIM, Kangsan (22, Oct. '26 -)  <br />
-                    Please, contact us if you want to join ISEL as an incubating member. We are looking for a first or second-year student who is interested in software engineering and artificial intelligence.
+                    <span class="en-only">Please, contact us if you want to join ISEL as an incubating member. We are looking for a first or second-year student who is interested in software engineering and artificial intelligence.</span>
+                    <span class="ko-only">ISEL에 인큐베이팅 멤버로 합류하고 싶다면 연락 주세요. 소프트웨어공학과 인공지능에 관심 있는 1, 2학년 학생을 찾고 있습니다.</span>
                 </p>
         
-                <h3>Alumni (Postgraduate)</h3>
+                <h3><span class="en-only">Alumni (Postgraduate)</span><span class="ko-only">졸업생 (대학원)</span></h3>
                 <p>
                     <a href=https://sites.google.com/view/jiho-shin target=_blank>Dr. SHIN, Jiho</a></p> (MSc, G19, 12, Oct. '18 - Feb. '21, Postdoctoral Research Assistant at the Lassonde School of Engineering at York University, PhD at York University, Canada from Fall 2021.)<br />
                     Thesis: <a href=https://handong.dcollection.net/srch/srchDetail/200000379792?localeParam=en target=_blank>Actionable Defect Prediction</a>
@@ -375,7 +424,7 @@
                     Thesis: <a href=https://handong.dcollection.net/srch/srchDetail/200000681992 target=_blank>Understanding Developer Types in Software Development</a>
                 </p>
             
-                <h3>Former Members (Undergraduate)</h3>
+                <h3><span class="en-only">Former Members (Undergraduate)</span><span class="ko-only">이전 구성원 (학부)</span></h3>
                 <p>
                     KIM, Seongbin (21, Sept. '22 - Dec. '24, MSc in progress at CSE@UNIST from Fall 2026.)<br />
                     KIM, Donggyu (20, June '23 - Dec. '25, MSc in progress at CSE@UNIST from Spring 2026.)<br />
@@ -412,7 +461,7 @@
                     JUNG, Chanmi (15, Dec. '18 - Aug. '19)| 
                     LEE, Juhye (16, June. '18 - Jun. '19, GMDSoft)</p>
     
-                <h3>Guest Members</h3>
+                <h3><span class="en-only">Guest Members</span><span class="ko-only">게스트 멤버</span></h3>
                 <p>
                     KWON, Hyunwoo (14, Guest, Aug. '18)|
                     JO, Wanseo (17, Apr. - Sep. '18)| 
@@ -430,7 +479,7 @@
                     PANJAITAN, Debbie Sushmita (2O, Jun. '23 - Aug. '23)<br /> 
                 </p>
 
-                <h3>Friends</h3>
+                <h3><span class="en-only">Friends</span><span class="ko-only">친구들</span></h3>
                 <p>
                     DO, Yunjae (16, Mar. '23 - Jun. '23, RA)
                     CHOI, Bokwon (18, Oct. '21 - Jun. '22)|
@@ -438,9 +487,9 @@
                     PARK, Seun (17, Mar. - Jun. '18)|
                     KIM, Seonkwon (15, Apr. - May. '18)
                 </p>
-                <section id="publications" style="text-align: right"><a href="#">Top</a></section>
+                <section id="publications" style="text-align: right"><a href="#"><span class="en-only">Top</span><span class="ko-only">맨 위로</span></a></section>
 
-                <h2>Publications</h2>
+                <h2><span class="en-only">Publications</span><span class="ko-only">논문</span></h2>
                 <p><mark><strong>New (Under review)</strong></mark>
 			Jikwang Lee, Seungwook Jung, and Jaechang Nam,
                     <span class=pTitle>DARE: Difficulty Analysis for Repair Enhancement</span>,
@@ -519,136 +568,135 @@ https://doi.org/10.48550/arXiv.2611.05797</a>]
                         href=https://lifove.github.io/files/feefin.pdf target=_blank>PDF</a>]</p>
         
                 <!-- 국내 논문 -->
-                <h3>Domestic Publications written in Korean</h3>
+                <h3><span class="en-only">Domestic Publications written in Korean</span><span class="ko-only">국내 논문 (한국어)</span></h3>
                 <p> Shinyeob Kang, Jikwang Lee, Hyeokmin Kwon, and Jaechang Nam,
-                    <span class=pTitle>A Survey on Leveraging Code Graphs for LLM-based Automated Program Repair</span>
+                    <span class=pTitle><a href=https://kcse.sigsoft.or.kr/proceedings/2026/papers/kcse2026-018.html target=_blank>A Survey on Leveraging Code Graphs for LLM-based Automated Program Repair</a></span> (LLM 기반 자동 프로그램 수정을 위한 코드 그래프 활용 방식 비교),
                     in Proceedings of Korea Conference on Software Engineering (KCSE2026), Korea,
-                    Feb 4 - 6, 2026. <img border=0 height=20pt src=http://lifove.github.io/img/award-icon.gif> Best paper award!</p>
+                    Feb 4 - 6, 2026. <img border=0 height=20pt src=http://lifove.github.io/img/award-icon.gif> Excellent paper award!</p>
                 <p> Minha Kwon, Yongbean Chung, Seungwook Jung, Dahun Jeong, and Jaechang Nam,
-                    <span class=pTitle>Graph Generation Method for Preserving Bytecode Semantics</span>in Proceedings of Korea Conference on Software Engineering (KCSE2026), Korea,
-                    Feb 4 - 6, 2026.
-                </p>
+                    <span class=pTitle><a href=https://kcse.sigsoft.or.kr/proceedings/2026/papers/kcse2026-022.html target=_blank>Graph Generation Method for Preserving Bytecode Semantics</a></span> (바이트코드 의미 보존을 위한 그래프 생성 기법),
+                    in Proceedings of Korea Conference on Software Engineering (KCSE2026), Korea,
+                    Feb 4 - 6, 2026.</p>
                 <p> Saebyeok Chu and Jaechang Nam,
-                    <span class=pTitle>Performance Evaluation of A Bytecode-based Bugram
-Approach</span>in Proceedings of Korea Conference on Software Engineering (KCSE2026), Korea,
-                    Feb 4 - 6, 2026.
-                </p>
-                </p>
+                    <span class=pTitle><a href=https://kcse.sigsoft.or.kr/proceedings/2026/papers/kcse2026-024.html target=_blank>Performance Evaluation of A Bytecode-based Bugram Approach</a></span> (바이트코드 기반 Bugram 기법의 성능 평가),
+                    in Proceedings of Korea Conference on Software Engineering (KCSE2026), Korea,
+                    Feb 4 - 6, 2026.</p>
                 <p> Hahyun Baek, Seungwook Jung, and Jaechang Nam,
-                    <span class=pTitle>Evaluation on BERT-based Webshell Detection Models</span>
+                    <span class=pTitle><a href=https://kcse.sigsoft.or.kr/proceedings/2026/papers/kcse2026-038.html target=_blank>Evaluation on BERT-based Webshell Detection Models</a></span> (BERT 기반 웹쉘 탐지 모델 성능 평가),
                     in Proceedings of Korea Conference on Software Engineering (KCSE2026), Korea,
-                    Feb 4 - 6, 2026.
-                </p>
-                <p> Hyeokmin Kwon, Jikwang Lee, Shinyeob Kang, and Jaechang Nam,
-                    <span class=pTitle>EnvAgent: A System for Automated Conda Environment Generation in
-AI/ML Projects</span>
+                    Feb 4 - 6, 2026.</p>
+                <p> Hyeokmin Kwon, Jikwang Lee, Shinyeob Kang, Yongbean Chung, and Jaechang Nam,
+                    <span class=pTitle><a href=https://kcse.sigsoft.or.kr/proceedings/2026/papers/kcse2026-027.html target=_blank>EnvAgent: A System for Automated Conda Environment Generation in AI/ML Projects</a></span> (EnvAgent: AI/ML 프로젝트의 Conda 환경 자동 구축 시스템),
                     in Proceedings of Korea Conference on Software Engineering (KCSE2026), Korea,
-                    Feb 4 - 6, 2026.
-                </p>
-                <p> Sechang Jang, Junhyeok Choi, Seongbin Kim, Jindae Kim, and Jaechang Nam,
-                    <span class=pTitle>SPI: Similar Patch Identifier for Automated Program Repair</span>(Extended journal publication of KCC2024),
+                    Feb 4 - 6, 2026.</p>
+                <p> Sechang Jang, Seongbin Kim, Junhyeok Choi, Jindae Kim, and Jaechang Nam,
+                    <span class=pTitle><a href=https://doi.org/10.5626/JOK.2025.52.2.152 target=_blank>SPI: Similar Patch Identifier for Automated Program Repair</a></span> (유사 패치 기반 자동 프로그램 수정 기법) (Extended journal publication of KCC2024),
                     Journal of KIISE, Vol. 52, No. 2, pp. 152-160, 2025. 2.
-                </p>
+                    <img border=0 height=20pt src=http://lifove.github.io/img/award-icon.gif> Excellent paper award, KIISE Software Engineering Society (2026)</p>
                 <p> Jooyoung Jang, Jaeho Bae, Daeseok Kim, and Jaechang Nam,
-                    <span class=pTitle>Detecting Security Vulnerabilities Using a GPT Model</span>,
-                    KIISE Transactions on Computing Practices, 30(12), 611-618, 2024. 12.
-                </p>
+                    <span class=pTitle><a href=https://doi.org/10.5626/KTCP.2024.30.12.611 target=_blank>Detecting Security Vulnerabilities Using a GPT Model</a></span> (GPT 모델을 활용한 보안취약점 탐색),
+                    KIISE Transactions on Computing Practices, 30(12), 611-618, 2024. 12.</p>
                 <p> Suhyun Park, Jaechang Nam, and Shin Hong,
-                    <span class=pTitle>An Empirical Study of MISRA-C Related Source Code Changes in Open-source Software Projects</span>,
+                    <span class=pTitle><a href=https://doi.org/10.5626/JOK.2024.51.8.718 target=_blank>An Empirical Study of MISRA-C Related Source Code Changes in Open-source Software Projects</a></span> (MISRA C 코딩 가이드라인 준수를 위한 코드 변경은 어떻게 이루어지는가: 오픈소스 소프트웨어 프로젝트를 대상으로 한 실태 조사),
                     Journal of KIISE, Vol. 51, No. 8, pp. 718-728, 2024. 8.
-                    <img border=0 height=20pt src=http://lifove.github.io/img/award-icon.gif> Best paper award!</p>
+                    <img border=0 height=20pt src=http://lifove.github.io/img/award-icon.gif> Excellent paper award, KIISE Software Engineering Society (2025)</p>
                 <p> Sechang Jang, Junhyeok Choi, Seongbin Kim, Jindae Kim, and Jaechang Nam,
-                    <span class=pTitle>SPI: Similar Patch Identifier for Automated Program Repair</span>,
+                    <span class=pTitle><a href=https://www.dbpia.co.kr/journal/articleDetail?nodeId=NODE11861843 target=_blank>SPI: Similar Patch Identifier for Automated Program Repair</a></span> (유사 패치 기반 자동 프로그램 수정 기법),
                     in Proceedings of Korea Computer Congress (KCC2024), Korea, June 26 - June 28, 2024
-                    <img border=0 height=20pt src=http://lifove.github.io/img/award-icon.gif> Best paper award!</p>
+                    <img border=0 height=20pt src=http://lifove.github.io/img/award-icon.gif> Excellent paper award!</p>
                 <p> Daeseok Kim, Jooyoung Jang, Jaeho Bae, Jaechang Nam,
-                    <span class=pTitle>Survey on Security Vulnerability Detection Techniques based on Bytecode Analysis</span>,
+                    <span class=pTitle><a href=https://kcse.sigsoft.or.kr/proceedings/2023/papers/kcse2023-038.html target=_blank>Survey on Security Vulnerability Detection Techniques based on Bytecode Analysis</a></span> (바이트코드 분석을 통한 보안 취약점 검출 기술 동향),
                     in Proceedings of Korea Conference on Software Engineering (KCSE2023), Korea,
-                    Feb 8 - 10, 2023 <img border=0 height=20pt src=http://lifove.github.io/img/award-icon.gif> Best paper award!</p>
-                <p> Changgong Lee , Yeawon Na, Yoonho Choi, Gun-woo Lee, Myung-seok Choi, Jaechang Nam,
-                    <span class=pTitle>Analysis of Code Change Based on Edit Script of Abstract Syntax Tree</span>,
+                    Feb 8 - 10, 2023 <img border=0 height=20pt src=http://lifove.github.io/img/award-icon.gif> Excellent undergraduate paper award!</p>
+                <p> Changgong Lee, Yeawon Na, Yoonho Choi, Gun-woo Lee, Myung-seok Choi, Jaechang Nam,
+                    <span class=pTitle><a href=https://kcse.sigsoft.or.kr/proceedings/2023/papers/kcse2023-025.html target=_blank>Analysis of Code Change Based on Edit Script of Abstract Syntax Tree</a></span> (추상 구문 트리에 기반한 코드 변화 분석),
                     in Proceedings of Korea Conference on Software Engineering (KCSE2023), Korea,
                     Feb 8 - 10, 2023</p>
                 <p> Junhyun Kim, Hahyun Baek, Jaechang Nam,
-                    <span class=pTitle>Survey on Deep Just-In-Time Defect Localization</span>,
+                    <span class=pTitle><a href=https://kcse.sigsoft.or.kr/proceedings/2023/papers/kcse2023-034.html target=_blank>Survey on Deep Just-In-Time Defect Localization</a></span> (언어모델 기반 실시간 결함위치추정기법 소개 및 현안),
                     in Proceedings of Korea Conference on Software Engineering (KCSE2023), Korea,
                     Feb 8 - 10, 2023</p>
                 <p> Yeawon Na, Jueun Seo, Jaechang Nam,
-                    <span class=pTitle>Survey on Intelligent Tutoring System for Programming Education</span>,
+                    <span class=pTitle><a href=https://kcse.sigsoft.or.kr/proceedings/2023/papers/kcse2023-042.html target=_blank>Survey on Intelligent Tutoring System for Programming Education</a></span> (프로그래밍 교육을 위한 지능형 튜터링 시스템 문헌 조사),
                     in Proceedings of Korea Conference on Software Engineering (KCSE2023), Korea,
                     Feb 8 - 10, 2023</p>
                 <p> Seongbin Kim, Junhyeok Choi, Jaechang Nam,
-                    <span class=pTitle> Survey on Bytecode-based Automated Program Repair Technology</span>,
+                    <span class=pTitle><a href=https://kcse.sigsoft.or.kr/proceedings/2023/papers/kcse2023-044.html target=_blank>Survey on Bytecode-based Automated Program Repair Technology</a></span> (바이트코드 기반 자동 프로그램 수정 기술 동향),
                     in Proceedings of Korea Conference on Software Engineering (KCSE2023), Korea,
                     Feb 8 - 10, 2023</p>
-                <p> Yoon-ho Choi, Chang-gong Lee, Jaechang Nam,
-                    <span class=pTitle>An Empirical Study on Defects in Open Source Artificial Intelligence Applications</span>,
+                <p> Yoonho Choi, Changgong Lee, Jaechang Nam,
+                    <span class=pTitle><a href=https://doi.org/10.5626/JOK.2022.49.8.633 target=_blank>An Empirical Study on Defects in Open Source Artificial Intelligence Applications</a></span> (오픈 소스 기계학습 애플리케이션에 대한 결함 사례 조사),
                     in Journal of KIISE, Korea,
                     vol. 49, no. 8, August 2022. (The extension of the KCSE2022 paper)</p>
-                <p> Sujin Yang, Jaechang Nam,
-                    <span class=pTitle>Mining Software Metrics for Characterizing Developers and its applications</span>,
+                <p> Sujin Yang and Jaechang Nam,
+                    <span class=pTitle><a href=https://www.dbpia.co.kr/journal/articleDetail?nodeId=NODE11113309 target=_blank>Mining Software Metrics for Characterizing Developers and its applications</a></span> (개발자 특성 기반 메트릭 수집과 활용),
                     in Proceedings of Korea Computer Congress (KCC2022), Korea,
-                    June 29 - July 1, 2022 <img border=0 height=20pt src=http://lifove.github.io/img/award-icon.gif> Best paper award!  [Project CONAL-03]</p>
+                    June 29 - July 1, 2022 <img border=0 height=20pt src=http://lifove.github.io/img/award-icon.gif> Excellent paper award! [Project CONAL-03]</p>
                 <p> Jueun Seo, Bokwon Choi, Yeongbin Kim, Jaechang Nam,
-                    <span class=pTitle>Automatic Evaluation System for Object-Oriented Programs</span>,
-                    in Proceedings of Korea Computer Congress (KCC2022), Korea,
-                    June 29 - July 1, 2022. <img border=0 height=20pt src=http://lifove.github.io/img/award-icon.gif>Excellent presentation award!</p>
+                    <span class=pTitle><a href=https://www.dbpia.co.kr/journal/articleDetail?nodeId=NODE11121473 target=_blank>Automatic Evaluation System for Object-Oriented Programs</a></span> (객체 지향 프로그램 자동 평가 시스템),
+                    in Proceedings of Korea Computer Congress (KCC2022, UG track), Korea,
+                    June 29 - July 1, 2022 <img border=0 height=20pt src=http://lifove.github.io/img/award-icon.gif> Excellent award, Undergraduate Paper Competition!</p>
                 <p> Sunghyun Choi, Junghyun Heo, Chaewoo Yu, Jaechang Nam,
-                    <span class=pTitle>Analysis on Results of ConFix Execution Through Correct Patch Change Information</span>,
-                    in Proceedings of Korea Computer Congress (KCC2022), Korea,
+                    <span class=pTitle><a href=https://www.dbpia.co.kr/journal/articleDetail?nodeId=NODE11113812 target=_blank>Analysis on Results of ConFix Execution Through Correct Patch Change Information</a></span> (정확한 패치 수정 정보를 통한 ConFix 실행 결과 분석),
+                    in Proceedings of Korea Computer Congress (KCC2022, UG track), Korea,
                     June 29 - July 1, 2022 [Project CONAL-02]</p>
-                <p> Insun Baek, Sujin Kwon, Sungsu Park, Sueun Park, Jaechang Nam
-                    <span class=pTitle>Bi-metric Selection Based Unsupervised Defect Prediction</span>,
+                <p> Insun Baek, Sujin Kwon, Sungsu Park, Sueun Park, Jaechang Nam,
+                    <span class=pTitle><a href=https://kcse.sigsoft.or.kr/proceedings/2022/papers/kcse2022-042.html target=_blank>Bi-metric Selection Based Unsupervised Defect Prediction</a></span> (양방향 메트릭 선택 기반 비지도 학습 결함 예측),
                     in Proceedings of Korea Conference on Software Engineering (KCSE2022), Korea,
                     Jan 19 - 21, 2022</p>
-                <p> Yoon-ho Choi, Chang-gong Lee, Jehyeong Bang, Jaechang Nam,
-                    <span class=pTitle>An Empirical Study on Defects in Open Source Artificial Intelligence Applications</span>,
+                <p> Yoonho Choi, Changgong Lee, Jehyeong Bang, Jaechang Nam,
+                    <span class=pTitle><a href=https://kcse.sigsoft.or.kr/proceedings/2022/papers/kcse2022-008.html target=_blank>An Empirical Study on Defects in Open Source Artificial Intelligence Applications</a></span> (오픈 소스 기계학습 어플리케이션에 대한 결함 사례 조사),
                     in Proceedings of Korea Conference on Software Engineering (KCSE2022), Korea,
-                    Jan 19 - 21, 2022, <a href="https://bit.ly/3GWvDVi">data</a>,<img border=0 height=20pt src=http://lifove.github.io/img/award-icon.gif> Best paper award!</p>
+                    Jan 19 - 21, 2022, <a href="https://bit.ly/3GWvDVi">data</a>, <img border=0 height=20pt src=http://lifove.github.io/img/award-icon.gif> Best paper award!</p>
                 <p>Juhui Han, Subin Yun, Sujin Yang, and Jaechang Nam,
-                    <span class=pTitle>An Integrated Framework for Collecting Defect Data</span>,
+                    <span class=pTitle><a href=https://kcse.sigsoft.or.kr/proceedings/2021/papers/kcse2021-035.html target=_blank>An Integrated Framework for Collecting Defect Data</a></span> (결함 데이터 수집 통합 프레임워크),
                     in Proceedings of Korea Conference on Software Engineering (KCSE2021), UG track,
                     Korea,
                     Feb 1 - 2, 2021,  [<a href=https://github.com/ISEL-HGU/DPMiner target=_NEW>Framework (GitHub)</a>]</p>
                 <p>Sujin Kwon and Jaechang Nam,
-                    <span class=pTitle>A Comparative Study on Unsupervised Learning Based Defect Prediction Approaches</span>,
+                    <span class=pTitle><a href=https://kcse.sigsoft.or.kr/proceedings/2021/papers/kcse2021-037.html target=_blank>A Comparative Study on Unsupervised Learning Based Defect Prediction Approaches</a></span> (비지도 학습 기반 결함 예측 방법들의 성능 비교 연구),
                     in Proceedings of Korea Conference on Software Engineering (KCSE2021), UG track,
                     Korea,
-                    Feb 1 - 2, 2021 <img border=0 height=20pt src=http://lifove.github.io/img/award-icon.gif> Best paper award!</p>
+                    Feb 1 - 2, 2021 <img border=0 height=20pt src=http://lifove.github.io/img/award-icon.gif> Excellent undergraduate paper award!</p>
                 <p>Jiho Shin and Jaechang Nam,
-                    <span class=pTitle>Similar Patch Recommendation for Actionable Defect Prediction</span>,
+                    <span class=pTitle><a href=https://kcse.sigsoft.or.kr/proceedings/2020/papers/kcse2020-023.html target=_blank>Similar Patch Recommendation for Actionable Defect Prediction</a></span> (조치 가능한 버그 예측을 위한 유사 패치 추천),
                     in Proceedings of Korea Conference on Software Engineering (KCSE2020), short paper,
                     Pyeongchang, Korea,
-                    Feb 3 - 5, 2020 <img border=0 height=20pt src=http://lifove.github.io/img/award-icon.gif> Best paper award!</p>
+                    Feb 3 - 5, 2020 <img border=0 height=20pt src=http://lifove.github.io/img/award-icon.gif> Excellent short paper award!</p>
                 <p>Eunji Won and Jaechang Nam,
-                    <span class=pTitle>N-gram Log Probability Metric for Software Defect Prediction</span>,
+                    <span class=pTitle><a href=https://kcse.sigsoft.or.kr/proceedings/2020/papers/kcse2020-037.html target=_blank>N-gram Log Probability Metric for Software Defect Prediction</a></span> (소프트웨어 결함 예측 모델을 위한 N-gram 로그 확률 메트릭),
                     in Proceedings of Korea Conference on Software Engineering (KCSE2020), short paper,
                     Pyeongchang, Korea,
                     Feb 3 - 5, 2020</p>
                 <p>Chanmi Jeong and Jaechang Nam,
-                    <span class=pTitle>Search Query Augmentation for Novice IoT Developers</span>,
+                    <span class=pTitle><a href=https://kcse.sigsoft.or.kr/proceedings/2020/papers/kcse2020-071.html target=_blank>Search Query Augmentation for Novice IoT Developers</a></span> (IoT 초보 개발자를 위한 검색어 향상),
+                    in Proceedings of Korea Conference on Software Engineering (KCSE2020), UG track,
+                    Pyeongchang, Korea,
+                    Feb 3 - 5, 2020</p>
+                <p>Jaehyung Baek, Jinbeom Song, Sangwon Seo, and Jaechang Nam,
+                    <span class=pTitle><a href=https://kcse.sigsoft.or.kr/proceedings/2020/papers/kcse2020-061.html target=_blank>A Scalable Big Data System Architecture for Visualization</a></span> (미들웨어 기반 빅데이터 시각화 시스템 아키텍처 설계),
                     in Proceedings of Korea Conference on Software Engineering (KCSE2020), UG track,
                     Pyeongchang, Korea,
                     Feb 3 - 5, 2020</p>
                 <p>Yoonho Choi, Seokjin Kim, Yujin Kim, Hyunwoo Kwon, and Jaechang Nam,
-                    <span class=pTitle>Mining Context for Detection Rule Revision of a Static Analysis tool</span>,
+                    <span class=pTitle>Mining Context for Detection Rule Revision of a Static Analysis tool</span> (버그 검출 규칙 개선을 위한 코드 문맥 수집 방법에 대한 연구),
                     in Proceedings of Korea Conference on Software Engineering (KCSE2019), short paper,
                     Pyeongchang, Korea,
                     Jan 28 - 30, 2019</p>
-                <p>Juhye Lee, Youngin Jin, and Jaechang Nam, <span class=pTitle>Software Defect Prediction using
-                        Generative Adversarial Network</span>,
+                <p>Juhye Lee, Youngin Jin, and Jaechang Nam,
+                    <span class=pTitle>Software Defect Prediction using Generative Adversarial Network</span> (Generative Adversarial Network을 이용한 소프트웨어 결함 예측),
                     in Proceedings of Korea Conference on Software Engineering (KCSE2019), short paper,
                     Pyeongchang, Korea,
-                    Jan 28 - 30, 2019
-                </p>
-                <p>Seongbin Lim, Sujin Yang, and Jaechang Nam, <span class=pTitle>Mining Fix Patches In Open Source
-                        Software Archives</span>,
-                    in Proceedings of Korea Conference on Software Engineering (KCSE2019), UG track, Jan 28 - 30,
-                    2019</p>
+                    Jan 28 - 30, 2019</p>
+                <p>Seongbin Lim, Sujin Yang, and Jaechang Nam,
+                    <span class=pTitle>Mining Fix Patches In Open Source Software Archive</span> (오픈소스 소프트웨어 저장소에서 결함 수정 코드 수집 방안),
+                    in Proceedings of Korea Conference on Software Engineering (KCSE2019), UG track,
+                    Pyeongchang, Korea,
+                    Jan 28 - 30, 2019</p>
                 
-                <section id="misc" style="text-align: right"><a href="#">Top</a></section>
+                <section id="misc" style="text-align: right"><a href="#"><span class="en-only">Top</span><span class="ko-only">맨 위로</span></a></section>
         
-                <h2>Patent</h2>
+                <h2><span class="en-only">Patent</span><span class="ko-only">특허</span></h2>
                 <p>Jaechang Nam, Yoonho Choi, and Yujin Kim, <span class=pTitle>Method for collecting code context to improve bug detection rules (버그 검출 규칙 개선을 위한 코드 문맥 수집 방법)</span>,
                 Korea Patent Registered No. and Data: 10-2339-4980000 (2021-12-10), Application No. and Date 10-2021-0009321 (2020-01-23), Korea.
                 </p>
@@ -656,14 +704,14 @@ AI/ML Projects</span>
                 Patent Pending, Application No.: 10-2020-0135022, Filing date: 2020-10-19, Korea.
                 </p>-->
         
-                <h2>Others</h2>
+                <h2><span class="en-only">Others</span><span class="ko-only">기타</span></h2>
                 <P>Merged Pull Request for <a href=https://pmd.github.io/ target=_blank>PMD</a> by Yoonho Choi (worked with Seokjin and Yujin)
                     [<a href=https://github.com/pmd/pmd/pull/1905 target=_blank>https://github.com/pmd/pmd/pull/1905</a>]</p> 
-                <section id="photos" style="text-align: right"><a href="#">Top</a></section>
+                <section id="photos" style="text-align: right"><a href="#"><span class="en-only">Top</span><span class="ko-only">맨 위로</span></a></section>
             </div>
 
 
-            <h2 id="photos">Photos</h2>
+            <h2 id="photos"><span class="en-only">Photos</span><span class="ko-only">사진</span></h2>
             <div class="gallery">
                 <figure tabindex="0" role="button"><img src=img/20190329_cb_01.jpg alt="2019 Cherry Blossom" loading="lazy">
                     <figcaption>2019 Cherry Blossom</figcaption></figure>
@@ -761,17 +809,34 @@ AI/ML Projects</span>
                     show(0);
                 })();
             </script>
-            <section style="text-align: right"><a href="#">Top</a></section>
-            <p style="text-align:center">Address: NTH409, Handong Global University 558 Handong-ro Buk-gu, Pohang
+            <section style="text-align: right"><a href="#"><span class="en-only">Top</span><span class="ko-only">맨 위로</span></a></section>
+            <p class="en-only" style="text-align:center">Address: NTH409, Handong Global University 558 Handong-ro Buk-gu, Pohang
                 Gyeongbuk
                 37554 Republic of Korea.<br />
                 Tel. +82-54-260-1408 </p>
+            <p class="ko-only" style="text-align:center">주소: (37554) 경상북도 포항시 북구 흥해읍 한동로 558 한동대학교 뉴턴홀 409호<br />
+                Tel. 054-260-1408 </p>
             <p style="text-align:center">Copyright © 2019 ISEL, AICE<br />Handong Global University</p>
         </div>
 
         <div class="right">
         </div>
     </div>
+    <script>
+        /* Language toggle: switch lang-ko / lang-en on <html> and remember the choice. */
+        (function () {
+            var btn = document.getElementById('lang-toggle');
+            if (!btn) return;
+            btn.addEventListener('click', function (e) {
+                e.preventDefault();
+                var html = document.documentElement;
+                var lang = /(^|\s)lang-ko(\s|$)/.test(html.className) ? 'en' : 'ko';
+                html.className = html.className.replace(/(^|\s)lang-(ko|en)(?=\s|$)/g, ' ').replace(/\s+/g, ' ').trim() + ' lang-' + lang;
+                html.lang = lang;
+                try { localStorage.setItem('lang', lang); } catch (e) {}
+            });
+        })();
+    </script>
 </body>
 
 </html>
