@@ -18,6 +18,7 @@
     })();
     </script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
     <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
     <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
@@ -47,71 +48,263 @@
             display: none !important;
         }
 
+        :root {
+            --bg: #f5f6f8;
+            --surface: #ffffff;
+            --text: #1f2933;
+            --muted: #5f6b7a;
+            --line: #e3e7ec;
+            --accent: #1d5670;        /* dark teal from the logo's hammer */
+            --accent-soft: #e8f1f5;
+            --highlight: #f26b3a;     /* orange from the logo */
+            --nav-h: 60px;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: calc(var(--nav-h) + 16px);
+        }
+
+        body {
+            margin: 0;
+            background: var(--bg);
+            color: var(--text);
+            font-family: "Pretendard", -apple-system, BlinkMacSystemFont, "Segoe UI", "Apple SD Gothic Neo",
+                "Malgun Gothic", sans-serif;
+            font-size: 16px;
+            line-height: 1.7;
+            -webkit-font-smoothing: antialiased;
+            word-break: keep-all;
+            overflow-wrap: break-word;
+        }
+
+        /* Top navigation bar */
         .navbar {
-            overflow: hidden;
-            background-color: #555;
             position: fixed;
             top: 0;
-            width: 100%;
-            height: 40px;
-            text-align: center;
+            left: 0;
+            right: 0;
+            height: var(--nav-h);
             z-index: 100;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 4px;
+            padding: 0 16px;
+            background: rgba(255, 255, 255, 0.92);
+            backdrop-filter: saturate(180%) blur(10px);
+            -webkit-backdrop-filter: saturate(180%) blur(10px);
+            border-bottom: 1px solid var(--line);
         }
 
         .navbar a {
-            line-height: 40px;
-            color: #f2f2f2;
-            text-align: center;
-            vertical-align: middle;
-            padding: 10px 8px;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            height: 38px;
+            padding: 0 12px;
+            border-radius: 8px;
+            color: var(--muted);
+            font-size: 15px;
+            font-weight: 500;
             text-decoration: none;
-            font-size: 16px
+            white-space: nowrap;
+            transition: color 0.15s ease, background-color 0.15s ease;
         }
 
         .navbar a:hover {
-            color: black;
+            color: var(--accent);
+            background: var(--accent-soft);
         }
 
-        #anchor {
-            padding-top: 50px;
-            margin-top: -50px;
+        .navbar .brand {
+            margin-right: auto;
+            color: var(--text);
+            font-weight: 700;
+            font-size: 17px;
+            letter-spacing: 0.02em;
+        }
+
+        .navbar .brand img {
+            height: 30px;
+        }
+
+        .navbar #lang-toggle {
+            margin-left: 8px;
+            border: 1px solid var(--line);
+            color: var(--text);
+        }
+
+        .nav-inner {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            width: 100%;
+            max-width: 920px;
         }
 
         a {
-            color: #666666;
+            color: var(--accent);
+            text-decoration-color: rgba(29, 86, 112, 0.35);
+            text-underline-offset: 3px;
         }
 
-        .menu {
-            float: left;
-            width: 20%;
-            text-align: center;
+        a:hover {
+            color: var(--highlight);
+            text-decoration-color: currentColor;
         }
 
-        .menu a {
-            padding: 8px;
-            margin-top: 7px;
-            display: block;
-            width: 100%;
-            color: black;
+        /* Page layout: one centered column */
+        .menu,
+        .right {
+            display: none;
         }
 
         .main {
-            float: left;
-            width: 60%;
-            margin-top: 60px;
+            max-width: 920px;
+            margin: calc(var(--nav-h) + 32px) auto 48px;
+            padding: 40px 48px 32px;
+            background: var(--surface);
+            border: 1px solid var(--line);
+            border-radius: 16px;
+            box-shadow: 0 1px 2px rgba(16, 24, 40, 0.04), 0 8px 24px rgba(16, 24, 40, 0.05);
         }
 
-        .right {
-            float: left;
-            width: 20%;
-            padding: 15px;
-            margin-top: 7px;
+        /* Lab header */
+        .lab-header {
             text-align: center;
+            padding-bottom: 28px;
+            margin-bottom: 8px;
+            border-bottom: 1px solid var(--line);
         }
 
+        .lab-header .photo {
+            width: 190px;
+        }
+
+        .lab-header h3 {
+            margin: 12px 0 6px;
+            font-size: 26px;
+            line-height: 1.35;
+            font-weight: 700;
+            color: var(--text);
+            letter-spacing: -0.01em;
+        }
+
+        .lab-header h4 {
+            margin: 0;
+            font-size: 15px;
+            font-weight: 500;
+            line-height: 1.6;
+            color: var(--muted);
+        }
+
+        /* Section headings */
+        .main h2 {
+            position: relative;
+            margin: 8px 0 18px;
+            padding-bottom: 10px;
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--text);
+            letter-spacing: -0.01em;
+            border-bottom: 1px solid var(--line);
+        }
+
+        .main h2::after {
+            content: "";
+            position: absolute;
+            left: 0;
+            bottom: -1px;
+            width: 40px;
+            height: 3px;
+            border-radius: 2px;
+            background: var(--highlight);
+        }
+
+        .main h3 {
+            margin: 28px 0 12px;
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--accent);
+        }
+
+        .main h4 {
+            margin: 22px 0 8px;
+            font-size: 16px;
+            font-weight: 700;
+            color: var(--text);
+        }
+
+        .main p,
+        .main li {
+            color: var(--text);
+        }
+
+        .main ul {
+            padding-left: 22px;
+        }
+
+        .main li {
+            margin-bottom: 6px;
+        }
+
+        strong {
+            font-weight: 700;
+        }
+
+        /* "Top" links between sections */
+        .main section[id],
+        .main > section {
+            margin: 28px 0 8px;
+            font-size: 13px;
+        }
+
+        .main section[id] a,
+        .main > section a {
+            color: var(--muted);
+            text-decoration: none;
+        }
+
+        .main section[id] a::before,
+        .main > section a::before {
+            content: "↑ ";
+        }
+
+        .main section[id] a:hover,
+        .main > section a:hover {
+            color: var(--accent);
+        }
+
+        /* Publications */
         .pTitle {
-            color: #555555;
-            font-weight: bold;
+            color: var(--text);
+            font-weight: 700;
+        }
+
+        .pTitle a {
+            color: var(--accent);
+            text-decoration: none;
+        }
+
+        .pTitle a:hover {
+            text-decoration: underline;
+        }
+
+        mark {
+            display: inline-block;
+            padding: 0 8px;
+            margin-right: 4px;
+            border-radius: 999px;
+            background: #fff1e9;
+            color: #c2410c;
+            font-size: 13px;
+            line-height: 22px;
+            vertical-align: 1px;
+        }
+
+        mark strong {
+            font-weight: 700;
         }
 
         .photo {
@@ -119,13 +312,73 @@
             height: auto;
         }
 
-        @media only screen and (max-width:1080px) {
+        /* Small company logo shown inline in a member's line */
+        .company-logo {
+            height: 1.1em;
+            width: auto;
+            vertical-align: -0.2em;
+        }
 
-            /* For mobile phones: */
-            .menu,
-            .main,
-            .right {
-                width: 100%;
+        /* Footer lines at the bottom of the page */
+        .site-footer {
+            margin-top: 40px;
+            padding-top: 24px;
+            border-top: 1px solid var(--line);
+            text-align: center;
+            font-size: 13px;
+            line-height: 1.7;
+            color: var(--muted);
+        }
+
+        .site-footer p {
+            margin: 0 0 12px;
+            color: var(--muted);
+        }
+
+        @media only screen and (max-width: 960px) {
+            .main {
+                margin: calc(var(--nav-h) + 16px) 12px 32px;
+                padding: 28px 24px 24px;
+            }
+        }
+
+        @media only screen and (max-width: 600px) {
+            :root {
+                --nav-h: 56px;
+            }
+
+            body {
+                font-size: 15px;
+            }
+
+            .navbar {
+                padding: 0 8px;
+                overflow-x: auto;
+            }
+
+            .navbar a {
+                padding: 0 8px;
+                font-size: 14px;
+            }
+
+            .navbar .brand span {
+                display: none;
+            }
+
+            .main {
+                margin: calc(var(--nav-h) + 12px) 0 24px;
+                padding: 24px 16px 20px;
+                border-left: none;
+                border-right: none;
+                border-radius: 0;
+            }
+
+            .lab-header h3 {
+                font-size: 21px;
+            }
+
+            .main h2 {
+                font-size: 21px;
             }
         }
 
@@ -156,7 +409,7 @@
 
         .gallery figure.selected {
             opacity: 1;
-            outline-color: #333;
+            outline-color: var(--highlight);
         }
 
         .gallery img {
@@ -253,17 +506,17 @@
     </style>
 </head>
 
-<body style="font-family: Sans-serif;color:#666666;margin-left:0px;margin-right:0px;background-color:#efefef">
+<body id="top">
 
-    <div class="navbar">
-        <a href="#top" style="background-color: #999;color:black"><img src="img/ISEL-t.png" height=70%
-                style="vertical-align: middle">
-            ISEL</a>
-        <a href="#members"><span class="en-only">Members</span><span class="ko-only">구성원</span></a>
-        <a href="#publications"><span class="en-only">Publications</span><span class="ko-only">논문</span></a>
-        <a href="#photos"><span class="en-only">Photos</span><span class="ko-only">사진</span></a>
-        <a id="lang-toggle" href="javascript:;" title="Language"><span class="en-only">한국어</span><span class="ko-only">English</span></a>
-    </div>
+    <nav class="navbar">
+        <div class="nav-inner">
+            <a class="brand" href="#top"><img src="img/ISEL-t.png" alt="ISEL logo"><span>ISEL</span></a>
+            <a href="#members"><span class="en-only">Members</span><span class="ko-only">멤버</span></a>
+            <a href="#publications"><span class="en-only">Publications</span><span class="ko-only">논문</span></a>
+            <a href="#photos"><span class="en-only">Photos</span><span class="ko-only">사진</span></a>
+            <a id="lang-toggle" href="javascript:;" title="Language"><span class="en-only">한국어</span><span class="ko-only">English</span></a>
+        </div>
+    </nav>
 
     <div style="overflow:auto">
         <div class="menu" style="height: 1px;">
@@ -274,51 +527,55 @@
     <a href="#">Link 4</a>-->
         </div>
         <div class="main">
-            <div style="text-align: center">
-                <img class=photo src=img/ISEL-t.png width=210>
-                <h3><span class="en-only">Intelligent Software Engineering Lab</span><span class="ko-only">지능형 소프트웨어공학 연구실</span></h3>
+            <div class="lab-header">
+                <img class=photo src=img/ISEL-t.png alt="ISEL logo">
+                <h3><span class="en-only">Intelligent Software Engineering Lab</span><span class="ko-only">지능형 소프트웨어공학 연구실<br />(Intelligent Software Engineering Lab)</span></h3>
                 <h4 class="en-only">School of Artificial Intelligence, Computer and Electrical Engineering<br />
                     Handong Global University, Korea</h4>
                 <h4 class="ko-only">한동대학교 AI컴퓨터전자공학부</h4>
             </div>
             <div style="margin-left:4px;margin-right:4px">
                 <h2><span class="en-only">Intro</span><span class="ko-only">소개</span></h2>
-                <p class="ko-only">ISEL은 소프트웨어공학의 도전적인 문제, 특히 <strong>사이버 보안</strong>과 <strong>자연어 프로그래밍</strong>에
-                    관련된 문제를 연구합니다. 우리의 연구는 소프트웨어 개발자를 직접 돕고, 나아가 다양한 소프트웨어를 사용하는
-                    전 세계 사람들을 돕는다고 믿습니다. 이것이 우리가 이웃을 섬기는 방법이며, 우리가 연구하고 배우는 이유입니다.
+                <p class="ko-only">ISEL(아이즐)은 소프트웨어공학의 도전적인 문제, 그중에서도 <strong>사이버 보안</strong>과 <strong>자연어 프로그래밍</strong>에
+                    관련된 문제를 연구합니다. 우리 연구는 소프트웨어 개발자에게 직접 도움이 되고, 나아가 소프트웨어를 사용하는
+                    전 세계 사람들에게도 도움이 된다고 믿습니다. 이것이 우리가 이웃을 섬기는 방법이자, 우리가 연구하고 배우는 이유입니다.
                 </p>
-                <p class="ko-only">문제를 해결하는 주된 방법은 <strong>인공지능(AI)</strong>과 <strong>소프트웨어 저장소 마이닝(MSR)</strong>입니다.
-                    AI와 MSR 기반의 다양한 기법으로 현재 <strong>결함·보안취약점 예측 및 검출</strong>과
-                    <strong>자동 프로그램 수정</strong>에 집중하고 있습니다. 또한 소프트웨어 저장소에서 수집한 데이터를 분석해
-                    새로운 소프트웨어공학 도구를 설계하고 구현하는 데 힘쓰고 있습니다.
+                <p class="ko-only">문제를 해결하는 주된 방법은 <strong>인공지능(AI)</strong>과 <strong>프로그램 분석</strong>, <strong>소프트웨어 저장소 마이닝(MSR)</strong>입니다.
+                    현재는 인공지능 기반의 다양한 기법으로 <strong>결함 및 보안 위협 예측·탐지</strong>와
+                    <strong>자동 프로그램 수정</strong>을 집중적으로 연구하고 있습니다. 소프트웨어 저장소에서 수집한 데이터를 분석해
+                    새로운 소프트웨어공학 도구를 설계하고 구현하는 일에도 힘쓰고 있습니다.
+                </p>
+                <p class="ko-only">아울러 새로운 형태의 소프트웨어인 <strong>AI 에이전트의 품질</strong>을 위한 연구,
+                    <strong>AI를 위한 소프트웨어공학(SE for AI)</strong>, <strong>소프트웨어공학을 위한 AI(AI for SE)</strong> 등
+                    폭넓은 주제에도 관심을 가지고 공부하고 있습니다.
                 </p>
                 <p class="ko-only">
-                    ISEL에 함께할 새 구성원을 언제나 환영합니다(특히 2학년 학생 환영)!
+                    ISEL과 함께할 새 구성원을 언제나 환영합니다. 특히 저학년(1, 2학년) 학부생이라면 더욱 환영합니다!
+                    (<a href=https://lifove.github.io target=_blank>남재창 교수 홈페이지</a>를 방문하여
+                    <a href=https://lifove.github.io/calendar.html target=_blank>일정</a>을 확인하고, 대면 약속을 잡는 이메일을 보내면 됩니다.)
                 </p>
-                <p class="en-only">We, ISELers, study challenging issues in Software Engineering, particularly problems related to
+                <p class="en-only">ISEL (pronounced [aɪzl], "eye-zl") studies challenging problems in Software Engineering, particularly those related to
                     <strong>cyber security</strong> and <strong>Natural Language Programming</strong>.
-                    We believe what we are doing explicitly helps software developers and inherently helps people
-                    all over the world who use various software products. This is a way we serve our neighbours
+                    We believe our research directly helps software developers and, beyond them, people
+                    all over the world who use software. This is how we serve our neighbours,
                     and why we study and learn.
                 </p>
-                <p class="en-only">Our major approaches to solve the problems are <strong>Artificial Intelligence (AI)</strong> and
-                    <strong>Mining Software Repositories (MSR)</strong>. By using various techniques based on AI and MSR,
-                    we are currently focusing on topics about <strong>defect/vulnerability prediction/detection</strong> and
-                    <strong>automated program repair</strong>. In addition, we are doing our best to design and
-                    implement new software engineering tools by analyzing data mined from software repositories.
+                <p class="en-only">Our main approaches are <strong>Artificial Intelligence (AI)</strong>, <strong>Program Analysis</strong>, and
+                    <strong>Mining Software Repositories (MSR)</strong>. Using a variety of AI-based techniques,
+                    we currently focus on <strong>defect and security threat prediction and detection</strong> and
+                    <strong>automated program repair</strong>. We also analyze data mined from software repositories
+                    to design and implement new software engineering tools.
+                </p>
+                <p class="en-only">In addition, we are interested in and studying a broad range of topics, including the
+                    <strong>quality of AI agents</strong> as a new form of software,
+                    <strong>Software Engineering for AI (SE for AI)</strong>, and
+                    <strong>AI for Software Engineering (AI for SE)</strong>.
                 </p>
                 <p class="en-only">
-                    We always welcome new members who want to join ISEL (second-year students especially welcome)!
+                    We always welcome new members who want to join ISEL, especially first- and second-year undergraduate students!
+                    (Visit <a href=https://lifove.github.io target=_blank>JC's homepage</a>, check
+                    <a href=https://lifove.github.io/calendar.html target=_blank>the calendar</a>, and send an email to set up an in-person meeting.)
                 </p>
-                <section id="essays" style="text-align: right"><a href="#"><span class="en-only">Top</span><span class="ko-only">맨 위로</span></a></section>
-
-                <h2><span class="en-only">Essays</span><span class="ko-only">에세이</span></h2>
-                <p class="en-only">Jaechang Nam, <span class=pTitle>The Age of the Natural Language Compiler: As We Built C with C, We Now Build AI with AI</span>, Nov 27, 2026
-                    [<a href=https://lifove.github.io/essays/natural-language-compiler-en.html target=_blank>English</a>]
-                    [<a href=https://lifove.github.io/essays/natural-language-compiler.html target=_blank>한국어</a>]</p>
-                <p class="ko-only">남재창, <span class=pTitle>자연어 컴파일러의 시대: C로 C를 만들던 것처럼, AI로 AI를 만든다</span>, 2026년 11월 27일
-                    [<a href=https://lifove.github.io/essays/natural-language-compiler.html target=_blank>한국어</a>]
-                    [<a href=https://lifove.github.io/essays/natural-language-compiler-en.html target=_blank>English</a>]</p>
                 <section id="projects" style="text-align: right"><a href="#"><span class="en-only">Top</span><span class="ko-only">맨 위로</span></a> </section>
                 <!-- <p>ISEL pronounced as [aɪzl]</p>-->
 
@@ -380,7 +637,7 @@
                 <p>Search Engine for Novice IoT Developers</p>-->
                 <section id="members" style="text-align: right"><a href="#"><span class="en-only">Top</span><span class="ko-only">맨 위로</span></a></section>
 
-                <h2><span class="en-only">Members</span><span class="ko-only">구성원</span></h2>
+                <h2><span class="en-only">Members</span><span class="ko-only">멤버</span></h2>
                 <p> NAM, JC (98, Mar. '18 -) <a href=https://lifove.github.io target=_blank>https://lifove.github.io</a>
                     <a href=http://lifove.tistory.com/4?category=602850 target=_blank>https://lifove.tistory.com</a>
                     <span class="en-only">(Korean blog for graduate students)</span><span class="ko-only">(대학원 진학을 위한 한국어 블로그)</span><br />
@@ -409,7 +666,7 @@
         
                 <h3><span class="en-only">Alumni (Postgraduate)</span><span class="ko-only">졸업생 (대학원)</span></h3>
                 <p>
-                    <a href=https://sites.google.com/view/jiho-shin target=_blank>Dr. SHIN, Jiho</a></p> (MSc, G19, 12, Oct. '18 - Feb. '21, Postdoctoral Research Assistant at the Lassonde School of Engineering at York University, PhD at York University, Canada from Fall 2021.)<br />
+                    <a href=https://sites.google.com/view/jiho-shin target=_blank>Dr. SHIN, Jiho</a> (MSc, G19, 12, Oct. '18 - Feb. '21, PhD at York University, Canada, Fall 2021 - Aug. 2025, Postdoctoral Research Assistant at the Lassonde School of Engineering, York University.)<br />
                     Thesis: <a href=https://handong.dcollection.net/srch/srchDetail/200000379792?localeParam=en target=_blank>Actionable Defect Prediction</a>
                 </p>
                 <p>
@@ -425,21 +682,21 @@
                     Thesis: <a href=https://handong.dcollection.net/srch/srchDetail/200000681992 target=_blank>Understanding Developer Types in Software Development</a>
                 </p>
             
-                <h3><span class="en-only">Former Members (Undergraduate)</span><span class="ko-only">이전 구성원 (학부)</span></h3>
+                <h3><span class="en-only">Former Members (Undergraduate)</span><span class="ko-only">이전 멤버 (학부)</span></h3>
                 <p>
                     KIM, Seongbin (21, Sept. '22 - Dec. '24, MSc in progress at CSE@UNIST from Fall 2026.)<br />
                     KIM, Donggyu (20, June '23 - Dec. '25, MSc in progress at CSE@UNIST from Spring 2026.)<br />
-                    JANG, Sechang (19, Dec. '22 - Dec. '24, MSc in progress at CS@KAIST from Spring 2025.)<br />
+                    JANG, Sechang (19, Dec. '22 - Dec. '24, MSc at CS@KAIST, Spring 2025 - Feb. 2027.)<br />
                     Lee, Yunseo (19, Sept. '24 - Jan. '25, MSc in progress at CSE@UNIST from Spring 2025.)<br />
                     CHOI, Junhyuk (19, June '22 - June. '24, MSc in progress at CSEE@HGU from Fall 2025.)<br />
                     BAE, Jaeho (17, June '22 - Dec. '23, MSc in progress at CSE@UNIST from Spring 2025.)<br />
-                    JANG, Jooyoung (18, Dec. '22 - Dec. '23, Korean Air, MSc at CSE@UNIST from Spring 2024.)<br />
-                    KIM, Daeseok (18, Dec. '22 - Dec. '23, Hyundai AutoEver, MSc in progress at CS@KAIST from Spring 2024.)<br />
+                    JANG, Jooyoung (18, Dec. '22 - Dec. '23, MSc at CSE@UNIST, Spring 2024 - Feb. 2026, <a href=https://www.koreanair.com target=_blank>Korean Air</a>.)<br />
+                    KIM, Daeseok (18, Dec. '22 - Dec. '23, MSc at CS@KAIST, Spring 2024 - Feb. 2026, <a href=https://www.hyundai-autoever.com target=_blank>Hyundai AutoEver</a>.)<br />
                     SEO, Jueun (20, Aug. '21 - June '23, PhD/MSc in progress at CSE@POSTECH from Spring 2024.)<br />
-                    BAEK, Insun (19, Oct. '20 - Jun. '22, PhD in progress at CS@KAIST from Fall 2025. MSc at CS@KAIST from Fall 2023.)<br /> 
-                    LEE, Changgong (17, June '21 - Dec. '22, MSc at CS@KAIST from Spring 2023.)<br /> 
-                    KWON, Sujin (19, Sep. '19 - Jun. '22, MSc at AI@POSTECH from Spring 2023.)<br />
-                    LIM, Sungbin (17, Mar. '18 - June. '20, MSc at CSEE@HGU from Spring 2022.)<br />
+                    BAEK, Insun (19, Oct. '20 - Jun. '22, MSc at CS@KAIST, Fall 2023 - Aug. 2025, PhD in progress at CS@KAIST from Fall 2025.)<br /> 
+                    LEE, Changgong (17, June '21 - Dec. '22, MSc at CS@KAIST, Spring 2023 - Feb. 2025.)<br /> 
+                    KWON, Sujin (19, Sep. '19 - Jun. '22, MSc at AI@POSTECH, Spring 2023 - Feb. 2025.)<br />
+                    LIM, Sungbin (17, Mar. '18 - June. '20, MSc at CSEE@HGU, Spring 2022 - Feb. 2025.)<br />
                     KIM, Taeeun (14, Dec. '19 - June. '21, PhD in progress at CS@KAIST from Fall 2023. MSc at CS@KIAST from Fall 2021)<br /><br />
                     
                     
@@ -449,18 +706,18 @@
                     Jeong, Dahun (21, Jun '25 - Jun. '26')|
                     KIM, Taemin (20, June '24 - Dec. '25)|
                     SONG, John (21, Dec. '24 - Dec. '25)|
-                    NA,Yeawon (20, June '21 - July '23, E-LAND INNOPle)|
+                    NA,Yeawon (20, June '21 - July '23, <a href=https://umvwebsecurity.com/ target=_blank>UMV</a>)|
                     KIM, JunHyun (18, June '22 - June '23)|
                     CHOI, Sunghyun (17, Aug. '21 - Dec. '22)|
                     JEON, Yeo Hun (15, Mar., '19 - June '21, LINE FINANCIAL PLUS)| 
-                    KIM, Minwoo (16, Sep. '19 - June '21, Hyundai AutoEver)|
+                    KIM, Minwoo (16, Sep. '19 - June '21, <a href=https://www.hyundai-autoever.com target=_blank>Hyundai AutoEver</a>)|
                     KIM, Yeongbin (16, Sep. '19 - June '21)| 
-                    YOON, Jiyoung (16, June. '19 - June. '20, Hyundai AutoEver)| 
-                    KIM, Yujin (17, Jul. '18 - June. '20, 🥕)| 
-                    KIM, Seokjin (17, Nov. '18 - June. '20, Kumho Petrochemical)| 
-                    JIN, Youngin (13, Apr. '18 - Sep. '19, Danal)| 
-                    JUNG, Chanmi (15, Dec. '18 - Aug. '19)| 
-                    LEE, Juhye (16, June. '18 - Jun. '19, GMDSoft)</p>
+                    YOON, Jiyoung (16, June. '19 - June. '20, <a href=https://www.hyundai-autoever.com target=_blank>Hyundai AutoEver</a>)| 
+                    KIM, Yujin (17, Jul. '18 - June. '20, <a href=https://www.daangn.com target=_blank><img class="company-logo" src="img/karrot.png" alt="Karrot (Danggeun Market)" title="Karrot (Danggeun Market)"></a>)| 
+                    KIM, Seokjin (17, Nov. '18 - June. '20, <a href=https://www.kkpc.com target=_blank>Kumho Petrochemical</a>)| 
+                    JIN, Youngin (13, Apr. '18 - Sep. '19, <a href=https://toss.im target=_blank>Toss</a>)| 
+                    JUNG, Chanmi (15, Dec. '18 - Aug. '19, <a href=https://www.danal.co.kr target=_blank>Danal</a>)| 
+                    LEE, Juhye (16, June. '18 - Jun. '19, <a href=https://www.gmdsoft.com target=_blank>GMDSoft</a>)</p>
     
                 <h3><span class="en-only">Guest Members</span><span class="ko-only">게스트 멤버</span></h3>
                 <p>
@@ -569,7 +826,8 @@ https://doi.org/10.48550/arXiv.2611.05797</a>]
                         href=https://lifove.github.io/files/feefin.pdf target=_blank>PDF</a>]</p>
         
                 <!-- 국내 논문 -->
-                <h3><span class="en-only">Domestic Publications written in Korean</span><span class="ko-only">국내 논문 (한국어)</span></h3>
+                <h3><span class="en-only">Domestic Publications written in Korean</span><span class="ko-only">국내 논문</span></h3>
+                <div class="en-only">
                 <p> Shinyeob Kang, Jikwang Lee, Hyeokmin Kwon, and Jaechang Nam,
                     <span class=pTitle><a href=https://kcse.sigsoft.or.kr/proceedings/2026/papers/kcse2026-018.html target=_blank>A Survey on Leveraging Code Graphs for LLM-based Automated Program Repair</a></span> (LLM 기반 자동 프로그램 수정을 위한 코드 그래프 활용 방식 비교),
                     in Proceedings of Korea Conference on Software Engineering (KCSE2026), Korea,
@@ -694,6 +952,38 @@ https://doi.org/10.48550/arXiv.2611.05797</a>]
                     in Proceedings of Korea Conference on Software Engineering (KCSE2019), UG track,
                     Pyeongchang, Korea,
                     Jan 28 - 30, 2019</p>
+                </div>
+                <div class="ko-only">
+                    <p>강신엽, 이지광, 권혁민, 남재창, <span class=pTitle><a href=https://kcse.sigsoft.or.kr/proceedings/2026/papers/kcse2026-018.html target=_blank>LLM 기반 자동 프로그램 수정을 위한 코드 그래프 활용 방식 비교</a></span>, 2026 한국소프트웨어공학 학술대회(KCSE2026) 논문집, 2026년 2월 4~6일. <img border=0 height=20pt src=http://lifove.github.io/img/award-icon.gif> 우수 논문상</p>
+                    <p>권민하, 정용빈, 정승욱, 정다훈, 남재창, <span class=pTitle><a href=https://kcse.sigsoft.or.kr/proceedings/2026/papers/kcse2026-022.html target=_blank>바이트코드 의미 보존을 위한 그래프 생성 기법</a></span>, 2026 한국소프트웨어공학 학술대회(KCSE2026) 논문집, 2026년 2월 4~6일.</p>
+                    <p>추새벽, 남재창, <span class=pTitle><a href=https://kcse.sigsoft.or.kr/proceedings/2026/papers/kcse2026-024.html target=_blank>바이트코드 기반 Bugram 기법의 성능 평가</a></span>, 2026 한국소프트웨어공학 학술대회(KCSE2026) 논문집, 2026년 2월 4~6일.</p>
+                    <p>백하현, 정승욱, 남재창, <span class=pTitle><a href=https://kcse.sigsoft.or.kr/proceedings/2026/papers/kcse2026-038.html target=_blank>BERT 기반 웹쉘 탐지 모델 성능 평가</a></span>, 2026 한국소프트웨어공학 학술대회(KCSE2026) 논문집, 2026년 2월 4~6일.</p>
+                    <p>권혁민, 이지광, 강신엽, 정용빈, 남재창, <span class=pTitle><a href=https://kcse.sigsoft.or.kr/proceedings/2026/papers/kcse2026-027.html target=_blank>EnvAgent: AI/ML 프로젝트의 Conda 환경 자동 구축 시스템</a></span>, 2026 한국소프트웨어공학 학술대회(KCSE2026) 논문집, 2026년 2월 4~6일.</p>
+                    <p>장세창, 김성빈, 최준혁, 김진대, 남재창, <span class=pTitle><a href=https://doi.org/10.5626/JOK.2025.52.2.152 target=_blank>유사 패치 기반 자동 프로그램 수정 기법</a></span>, (KCC2024 논문의 확장판), 정보과학회논문지, 제52권 제2호, 152-160쪽, 2025년 2월. <img border=0 height=20pt src=http://lifove.github.io/img/award-icon.gif> 2026 SE소사이어티 우수 논문상</p>
+                    <p>장주영, 배재호, 김대석, 남재창, <span class=pTitle><a href=https://doi.org/10.5626/KTCP.2024.30.12.611 target=_blank>GPT 모델을 활용한 보안취약점 탐색</a></span>, 정보과학회 컴퓨팅의 실제 논문지, 제30권 제12호, 611-618쪽, 2024년 12월.</p>
+                    <p>박수현, 남재창, 홍신, <span class=pTitle><a href=https://doi.org/10.5626/JOK.2024.51.8.718 target=_blank>MISRA C 코딩 가이드라인 준수를 위한 코드 변경은 어떻게 이루어지는가: 오픈소스 소프트웨어 프로젝트를 대상으로 한 실태 조사</a></span>, 정보과학회논문지, 제51권 제8호, 718-728쪽, 2024년 8월. <img border=0 height=20pt src=http://lifove.github.io/img/award-icon.gif> 2025 SE소사이어티 우수 논문상</p>
+                    <p>장세창, 최준혁, 김성빈, 김진대, 남재창, <span class=pTitle><a href=https://www.dbpia.co.kr/journal/articleDetail?nodeId=NODE11861843 target=_blank>유사 패치 기반 자동 프로그램 수정 기법</a></span>, 2024 한국컴퓨터종합학술대회(KCC2024) 논문집, 2024년 6월 26~28일. <img border=0 height=20pt src=http://lifove.github.io/img/award-icon.gif> 우수 논문상</p>
+                    <p>김대석, 장주영, 배재호, 남재창, <span class=pTitle><a href=https://kcse.sigsoft.or.kr/proceedings/2023/papers/kcse2023-038.html target=_blank>바이트코드 분석을 통한 보안 취약점 검출 기술 동향</a></span>, 2023 한국소프트웨어공학 학술대회(KCSE2023) 논문집, 2023년 2월 8~10일. <img border=0 height=20pt src=http://lifove.github.io/img/award-icon.gif> 우수 학부생 논문상</p>
+                    <p>이창공, 나예원, 최윤호, 이건우, 최명석, 남재창, <span class=pTitle><a href=https://kcse.sigsoft.or.kr/proceedings/2023/papers/kcse2023-025.html target=_blank>추상 구문 트리에 기반한 코드 변화 분석</a></span>, 2023 한국소프트웨어공학 학술대회(KCSE2023) 논문집, 2023년 2월 8~10일.</p>
+                    <p>김준현, 백하현, 남재창, <span class=pTitle><a href=https://kcse.sigsoft.or.kr/proceedings/2023/papers/kcse2023-034.html target=_blank>언어모델 기반 실시간 결함위치추정기법 소개 및 현안</a></span>, 2023 한국소프트웨어공학 학술대회(KCSE2023) 논문집, 2023년 2월 8~10일.</p>
+                    <p>나예원, 서주은, 남재창, <span class=pTitle><a href=https://kcse.sigsoft.or.kr/proceedings/2023/papers/kcse2023-042.html target=_blank>프로그래밍 교육을 위한 지능형 튜터링 시스템 문헌 조사</a></span>, 2023 한국소프트웨어공학 학술대회(KCSE2023) 논문집, 2023년 2월 8~10일.</p>
+                    <p>김성빈, 최준혁, 남재창, <span class=pTitle><a href=https://kcse.sigsoft.or.kr/proceedings/2023/papers/kcse2023-044.html target=_blank>바이트코드 기반 자동 프로그램 수정 기술 동향</a></span>, 2023 한국소프트웨어공학 학술대회(KCSE2023) 논문집, 2023년 2월 8~10일.</p>
+                    <p>최윤호, 이창공, 남재창, <span class=pTitle><a href=https://doi.org/10.5626/JOK.2022.49.8.633 target=_blank>오픈 소스 기계학습 애플리케이션에 대한 결함 사례 조사</a></span>, (KCSE2022 논문의 확장판), 정보과학회논문지, 제49권 제8호, 633-645쪽, 2022년 8월.</p>
+                    <p>양수진, 남재창, <span class=pTitle><a href=https://www.dbpia.co.kr/journal/articleDetail?nodeId=NODE11113309 target=_blank>개발자 특성 기반 메트릭 수집과 활용</a></span>, 2022 한국컴퓨터종합학술대회(KCC2022) 논문집, 285-287쪽, 2022년 6월 29일~7월 1일. <img border=0 height=20pt src=http://lifove.github.io/img/award-icon.gif> 우수 논문상 [Project CONAL-03]</p>
+                    <p>서주은, 최복원, 김영빈, 남재창, <span class=pTitle><a href=https://www.dbpia.co.kr/journal/articleDetail?nodeId=NODE11121473 target=_blank>객체 지향 프로그램 자동 평가 시스템</a></span>, 2022 한국컴퓨터종합학술대회(KCC2022) 논문집, 학부생 부문, 1755-1757쪽, 2022년 6월 29일~7월 1일. <img border=0 height=20pt src=http://lifove.github.io/img/award-icon.gif> 학부생 논문경진대회 우수상</p>
+                    <p>최성현, 허정현, 유채우, 남재창, <span class=pTitle><a href=https://www.dbpia.co.kr/journal/articleDetail?nodeId=NODE11113812 target=_blank>정확한 패치 수정 정보를 통한 ConFix 실행 결과 분석</a></span>, 2022 한국컴퓨터종합학술대회(KCC2022) 논문집, 학부생 부문, 1752-1754쪽, 2022년 6월 29일~7월 1일. [Project CONAL-02]</p>
+                    <p>백인선, 권수진, 박성수, 박수은, 남재창, <span class=pTitle><a href=https://kcse.sigsoft.or.kr/proceedings/2022/papers/kcse2022-042.html target=_blank>양방향 메트릭 선택 기반 비지도 학습 결함 예측</a></span>, 2022 한국소프트웨어공학 학술대회(KCSE2022) 논문집, 2022년 1월 19~21일.</p>
+                    <p>최윤호, 이창공, 방제형, 남재창, <span class=pTitle><a href=https://kcse.sigsoft.or.kr/proceedings/2022/papers/kcse2022-008.html target=_blank>오픈 소스 기계학습 어플리케이션에 대한 결함 사례 조사</a></span>, 2022 한국소프트웨어공학 학술대회(KCSE2022) 논문집, 2022년 1월 19~21일. <img border=0 height=20pt src=http://lifove.github.io/img/award-icon.gif> 최우수 논문상</p>
+                    <p>한주희, 윤수빈, 양수진, 남재창, <span class=pTitle><a href=https://kcse.sigsoft.or.kr/proceedings/2021/papers/kcse2021-035.html target=_blank>결함 데이터 수집 통합 프레임워크</a></span>, 2021 한국소프트웨어공학 학술대회(KCSE2021) 논문집, 학부생 논문, 2021년 2월 1~2일. [<a href=https://github.com/ISEL-HGU/DPMiner target=_blank>프레임워크</a>]</p>
+                    <p>권수진, 남재창, <span class=pTitle><a href=https://kcse.sigsoft.or.kr/proceedings/2021/papers/kcse2021-037.html target=_blank>비지도 학습 기반 결함 예측 방법들의 성능 비교 연구</a></span>, 2021 한국소프트웨어공학 학술대회(KCSE2021) 논문집, 학부생 논문, 2021년 2월 1~2일. <img border=0 height=20pt src=http://lifove.github.io/img/award-icon.gif> 우수 학부생 논문상</p>
+                    <p>신지호, 남재창, <span class=pTitle><a href=https://kcse.sigsoft.or.kr/proceedings/2020/papers/kcse2020-023.html target=_blank>조치 가능한 버그 예측을 위한 유사 패치 추천</a></span>, 2020 한국소프트웨어공학 학술대회(KCSE2020) 논문집, 단편 논문, 평창, 2020년 2월 3~5일. <img border=0 height=20pt src=http://lifove.github.io/img/award-icon.gif> 우수 단편 논문상</p>
+                    <p>원은지, 남재창, <span class=pTitle><a href=https://kcse.sigsoft.or.kr/proceedings/2020/papers/kcse2020-037.html target=_blank>소프트웨어 결함 예측 모델을 위한 N-gram 로그 확률 메트릭</a></span>, 2020 한국소프트웨어공학 학술대회(KCSE2020) 논문집, 단편 논문, 평창, 2020년 2월 3~5일.</p>
+                    <p>정찬미, 남재창, <span class=pTitle><a href=https://kcse.sigsoft.or.kr/proceedings/2020/papers/kcse2020-071.html target=_blank>IoT 초보 개발자를 위한 검색어 향상</a></span>, 2020 한국소프트웨어공학 학술대회(KCSE2020) 논문집, 학부생 논문, 평창, 2020년 2월 3~5일.</p>
+                    <p>백재형, 송진범, 서상원, 남재창, <span class=pTitle><a href=https://kcse.sigsoft.or.kr/proceedings/2020/papers/kcse2020-061.html target=_blank>미들웨어 기반 빅데이터 시각화 시스템 아키텍처 설계</a></span>, 2020 한국소프트웨어공학 학술대회(KCSE2020) 논문집, 학부생 논문, 평창, 2020년 2월 3~5일.</p>
+                    <p>최윤호, 김석진, 김유진, 권현우, 남재창, <span class=pTitle>버그 검출 규칙 개선을 위한 코드 문맥 수집 방법에 대한 연구</span>, 2019 한국소프트웨어공학 학술대회(KCSE2019) 논문집, 단편 논문, 평창, 2019년 1월 28~30일.</p>
+                    <p>이주혜, 진영인, 남재창, <span class=pTitle>Generative Adversarial Network 을 이용한 소프트웨어 결함 예측</span>, 2019 한국소프트웨어공학 학술대회(KCSE2019) 논문집, 단편 논문, 평창, 2019년 1월 28~30일.</p>
+                    <p>임성빈, 양수진, 남재창, <span class=pTitle>오픈소스 소프트웨어 저장소에서 결함 수정 코드 수집 방안</span>, 2019 한국소프트웨어공학 학술대회(KCSE2019) 논문집, 학부생 논문, 평창, 2019년 1월 28~30일.</p>
+                </div>
                 
                 <section id="misc" style="text-align: right"><a href="#"><span class="en-only">Top</span><span class="ko-only">맨 위로</span></a></section>
         
@@ -708,6 +998,15 @@ https://doi.org/10.48550/arXiv.2611.05797</a>]
                 <h2><span class="en-only">Others</span><span class="ko-only">기타</span></h2>
                 <P>Merged Pull Request for <a href=https://pmd.github.io/ target=_blank>PMD</a> by Yoonho Choi (worked with Seokjin and Yujin)
                     [<a href=https://github.com/pmd/pmd/pull/1905 target=_blank>https://github.com/pmd/pmd/pull/1905</a>]</p> 
+                <section id="essays" style="text-align: right"><a href="#"><span class="en-only">Top</span><span class="ko-only">맨 위로</span></a></section>
+
+                <h2><span class="en-only">Essays</span><span class="ko-only">에세이</span></h2>
+                <p class="en-only">Jaechang Nam, <span class=pTitle>The Age of the Natural Language Compiler: As We Built C with C, We Now Build AI with AI</span>, Nov 27, 2026
+                    [<a href=https://lifove.github.io/essays/natural-language-compiler-en.html target=_blank>English</a>]
+                    [<a href=https://lifove.github.io/essays/natural-language-compiler.html target=_blank>한국어</a>]</p>
+                <p class="ko-only">남재창, <span class=pTitle>자연어 컴파일러의 시대: C로 C를 만들던 것처럼, AI로 AI를 만든다</span>, 2026년 11월 27일
+                    [<a href=https://lifove.github.io/essays/natural-language-compiler.html target=_blank>한국어</a>]
+                    [<a href=https://lifove.github.io/essays/natural-language-compiler-en.html target=_blank>English</a>]</p>
                 <section id="photos" style="text-align: right"><a href="#"><span class="en-only">Top</span><span class="ko-only">맨 위로</span></a></section>
             </div>
 
@@ -811,19 +1110,29 @@ https://doi.org/10.48550/arXiv.2611.05797</a>]
                 })();
             </script>
             <section style="text-align: right"><a href="#"><span class="en-only">Top</span><span class="ko-only">맨 위로</span></a></section>
-            <p class="en-only" style="text-align:center">Address: NTH409, Handong Global University 558 Handong-ro Buk-gu, Pohang
+            <footer class="site-footer">
+            <p class="en-only">Address: NTH409, Handong Global University 558 Handong-ro Buk-gu, Pohang
                 Gyeongbuk
                 37554 Republic of Korea.<br />
                 Tel. +82-54-260-1408 </p>
-            <p class="ko-only" style="text-align:center">주소: (37554) 경상북도 포항시 북구 흥해읍 한동로 558 한동대학교 뉴턴홀 409호<br />
+            <p class="ko-only">주소: (37554) 경상북도 포항시 북구 흥해읍 한동로 558 한동대학교 뉴턴홀 409호<br />
                 Tel. 054-260-1408 </p>
-            <p style="text-align:center">Copyright © 2019 ISEL, AICE<br />Handong Global University</p>
+            <p>Copyright © 2019–<span id="copyright-year">2026</span> Intelligent Software Engineering Lab (ISEL)<br />
+                School of Artificial Intelligence, Computer and Electrical Engineering<br />
+                Handong Global University</p>
+            </footer>
         </div>
 
         <div class="right">
         </div>
     </div>
     <script>
+        /* Copyright year: show the current year (the HTML keeps a fallback). */
+        (function () {
+            var el = document.getElementById('copyright-year');
+            if (el) el.textContent = new Date().getFullYear();
+        })();
+
         /* Language toggle: switch lang-ko / lang-en on <html> and remember the choice. */
         (function () {
             var btn = document.getElementById('lang-toggle');
